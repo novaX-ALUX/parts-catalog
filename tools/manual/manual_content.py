@@ -140,7 +140,8 @@ def product(d, lang, work, h):
         fn = lambda p: MP.PIN_KO.get(p["function"], p["function"]) if ko else p["function"]
         blocks = []
         for c in d["pinTable"]:
-            meta = " · ".join(x for x in (c.get("type"), MP.PIN_KO.get(c.get("mapping"), c.get("mapping")) if ko else c.get("mapping")) if x)
+            meta = " · ".join(x for x in ((MP.PIN_KO.get(c.get("type"), c.get("type")) if ko else c.get("type")),
+                                          (MP.PIN_KO.get(c.get("mapping"), c.get("mapping")) if ko else c.get("mapping"))) if x)
             trs = "".join("<tr><td>%s</td><td>%s</td><td style=\"text-align:left\">%s</td></tr>" % (e(p["pin"]), e(p["signal"]), e(fn(p))) for p in c["pins"])
             blocks.append('<div><div class="sub">· %s</div><div class="note">%s</div><table class="g"><colgroup><col style="width:16%%"><col style="width:22%%"><col></colgroup>'
                           '<tr><th>%s</th><th>%s</th><th>%s</th></tr>%s</table></div>' % (e(c["name"]), e(meta), L["pin"], L["signal"], L["function"], trs))

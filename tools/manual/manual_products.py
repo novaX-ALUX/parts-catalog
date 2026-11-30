@@ -13,6 +13,16 @@ def spec(d, key):
 
 
 KO_VALUE = {
+    "AE-8S-60A-4IN1-V2": {
+        "STM32F051K8U6 × 4 (ST, one per motor)": "STM32F051K8U6 × 4 (ST, 모터마다 하나)",
+        "NTMFS5C628NL × 48 (onsemi, two per switch)": "NTMFS5C628NL × 48 (onsemi, 스위치마다 둘)",
+        "56.2 × 57.8 mm (power board with battery tab)": "56.2 × 57.8 mm (배터리 탭 포함 전원판)",
+        "60 A per motor": "모터마다 60 A", "70 A per motor": "모터마다 70 A",
+        "INA240A3 on a 0.1 mΩ shunt in the battery input — CUR pin to the FC, 10 mV per A (1 V = 100 A)":
+            "INA240A3 + 배터리 입력 0.1 mΩ 측정 저항 — CUR 핀으로 FC 에, 1 A 당 10 mV (1 V = 100 A)",
+        "AM32 ESC telemetry of all four motors on one TEL pin (UART)": "네 모터의 AM32 텔레메트리를 TEL 핀 하나로 (UART)",
+        "JST-SH 1.0 mm 10-pin — straight 1:1 cable to the AF-H7 nano V2 ESC port": "JST-SH 1.0 mm 10핀 — AF-H7 nano V2 의 ESC 포트와 1:1 곧은 케이블",
+        "DShot150 / 300 / 600, bidirectional DShot, MultiShot, OneShot, PWM": "DShot150 / 300 / 600, 양방향 DShot, MultiShot, OneShot, PWM"},
     "AE-4S-60A-4IN1-V2": {
         "V2 board bench test 2026-11-18 (16 V, 3110 motor, 10-inch prop): 50 A for 10 s with the ESC at 82 °C, 10 A for 3 min holding 63–64 °C":
             "V2 판 시험대 시험 2026-11-18 (16 V · 3110 모터 · 10인치 프롭): 50 A 10초 · ESC 82 °C, 10 A 3분 · 63–64 °C 유지"},
@@ -89,8 +99,8 @@ OVERVIEW = {
                   "en": "32-bit ESC rated for 6S LiPo and 60 A continuous. Supports DShot150/300/600, MultiShot and OneShot with BDShot telemetry, running AM32 or novaX ef 1.0 firmware."},
     "AE-6S-60A-BC": {"ko": "6S LiPo · 연속 60 A 32비트 ESC 로, BC(Battery Connector) 모델은 배터리 커넥터가 달려 있어 납땜 없이 배터리를 연결합니다. BDShot 텔레메트리와 AM32 · novaX ef 1.0 펌웨어를 지원합니다.",
                      "en": "32-bit ESC rated for 6S LiPo and 60 A continuous. The BC (Battery Connector) variant ships with a battery connector for solderless hookup. Supports BDShot telemetry and AM32 / novaX ef 1.0 firmware."},
-    "AE-8S-60A": {"ko": "8S LiPo · 연속 60 A 고전압 32비트 ESC 입니다. 6S 모델과 같은 DShot / AM32 펌웨어를 쓰며, 56 × 57 mm 로 넓혀 대전류 방열을 늘렸습니다.",
-                  "en": "High-voltage 32-bit ESC rated for 8S LiPo at 60 A continuous. Shares the DShot / AM32 firmware stack with the 6S model on an enlarged 56 × 57 mm board for heat dissipation."},
+    "AE-8S-60A-4IN1-V2": {"ko": "X-Blade 10/15 용 8S 4-in-1 ESC(모터 4개를 한 묶음에서) V2 판으로, 모터마다 연속 60 A 를 냅니다. 전원판(MOSFET) 위에 제어판(STM32F051 · DRV8300 4개씩)을 얹었고, 배터리 전류와 네 모터의 텔레메트리를 10핀 케이블 하나로 FC 에 보냅니다. AM32 2.21 과 novaX 도-미-솔 시작음을 씁니다.",
+                          "en": "V2 board of the 8S 4-in-1 ESC for X-Blade 10/15: 60 A per motor from one stack — a power board with the MOSFETs and a control board with four STM32F051 and DRV8300 on top. The battery current and the telemetry of all four motors go to the flight controller over one 10-pin cable. Runs AM32 2.21 with the novaX do-mi-sol startup tone."},
     "AE-6S-60A-FOC-TI": {"ko": "TI C2000 실시간 MCU(TMS320F280049C) 기반 센서리스 FOC ESC 입니다. DroneCAN 으로 스로틀과 텔레메트리를 주고받고, MT6701 자기 엔코더로 프로펠러를 정위치에 세웁니다.",
                          "en": "Field-oriented-control ESC on the TI C2000 real-time MCU (TMS320F280049C). Runs sensorless FOC, uses DroneCAN for throttle and telemetry, and parks the propeller with an MT6701 magnetic encoder."},
     "AC-C2M104L": {"ko": "1920 × 1080 FPV 카메라 모듈로, 이미지 센서 · ISP · 통신 인터페이스를 한 모듈에 넣었습니다.",
@@ -116,6 +126,14 @@ OVERVIEW = {
 }
 
 EXTRA = {
+    "AE-8S-60A-4IN1-V2": {"ko": ["처음 켤 때는 8S 배터리 대신 12 V 전원(전류 0.3 A 제한)으로 켜서 네 모터 모두 시작음이 나는지 먼저 봅니다.",
+                                 "네 모서리 모터를 같은 방식으로 납땜합니다(모서리마다 상 패드가 시계 방향으로 A → B → C). 네 모터가 모두 반대로 돌면 ESC 설정에서 네 채널 모두 방향을 바꿉니다.",
+                                 "BootApp .hex 는 비었거나 망가진 채널에만, 그 모터의 SWD 패드로 ST-Link 를 써서 굽습니다(그 채널 설정이 공장값으로 돌아감). 평소 갱신은 FC 를 거쳐(4-way) 앱 .hex 로 합니다.",
+                                 "V1 AE-8S 60A(AT32F415) 펌웨어는 이 V2 판에서 돌지 않습니다."],
+                          "en": ["For the first power-up use a 12 V bench supply limited to 0.3 A instead of the 8S battery, and check the startup tone on all four motors.",
+                                 "Solder the four corner motors the same way round (the phase pads run A → B → C clockwise at every corner). If all four spin the wrong way, reverse all four channels in the ESC settings.",
+                                 "Flash the BootApp .hex only on a blank or bricked channel, over that motor's SWD pads with an ST-Link (this resets that channel to the factory settings). Normal updates use the application .hex through the flight controller (4-way).",
+                                 "V1 AE-8S 60A (AT32F415) firmware does not run on this V2 board."]},
     "AE-6S-60A-BC": {"ko": ["T10 설정 이미지는 모든 ESC 를 정방향으로 두므로, 반대로 돌 모터는 FC 의 SERVO_BLH_RVMASK 로 뒤집습니다."],
                      "en": ["The T10 preset image sets every ESC to normal rotation; reverse the motors that need it with the flight controller's SERVO_BLH_RVMASK."]},
     "AE-6S-60A-FOC-TI": {"ko": ["처음 한 번은 BootApp .hex 를 SWD/JTAG(UniFlash)로 굽고, 그다음부터는 앱 .bin 을 DroneCAN 으로 갱신합니다."],
@@ -280,6 +298,17 @@ X20D_PARAM_KO = {
     "EK3_SRC1_YAW": "GPS 요 — RM3100 축·보정 검증 뒤에만 3(나침반 대체) 사용",
 }
 PIN_KO = {
+    # AE-8S 60A 4IN1 V2 (2026-11-30)
+    "Battery + after the current shunt": "배터리 + (전류 측정 저항 뒤)",
+    "Motor 1 signal — rear right": "모터 1 신호 — 뒤 오른쪽", "Motor 2 signal — front right": "모터 2 신호 — 앞 오른쪽",
+    "Motor 3 signal — rear left": "모터 3 신호 — 뒤 왼쪽", "Motor 4 signal — front left": "모터 4 신호 — 앞 왼쪽",
+    "Battery current out, 10 mV per A": "배터리 전류 출력, 1 A 당 10 mV", "ESC telemetry of all four motors (UART TX)": "네 모터의 ESC 텔레메트리 (UART TX)",
+    "3.3 V (do not power the ESC from the ST-Link)": "3.3 V (ST-Link 로 ESC 에 전원을 넣지 않음)", "SWD data": "SWD 데이터",
+    "Straight 1:1 cable to the AF-H7 nano V2 ESC port · M1–M4 = motors 1–4 in Betaflight order":
+        "AF-H7 nano V2 의 ESC 포트와 1:1 곧은 케이블 · M1–M4 = Betaflight 모터 1–4",
+    "4 pads per motor on the control board": "제어판에 모터마다 패드 4개",
+    "For a blank or bricked channel only — flash the BootApp image once per motor with an ST-Link":
+        "비었거나 망가진 채널에만 — 모터마다 ST-Link 로 BootApp 이미지를 한 번 굽기",
     "5 V supply input from the power module": "전원 모듈 5 V 입력", "5 V supply input from the second power module": "두 번째 전원 모듈 5 V 입력",
     "Power-module I2C clock (voltage / current monitor)": "전원 모듈 I2C 클럭 (전압/전류 측정)", "Power-module I2C data (voltage / current monitor)": "전원 모듈 I2C 데이터 (전압/전류 측정)",
     "Ground": "접지", "5 V output": "5 V 출력", "UART transmit (FC → device)": "UART 송신 (FC → 장치)", "UART receive (device → FC)": "UART 수신 (장치 → FC)",

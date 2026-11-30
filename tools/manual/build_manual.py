@@ -180,7 +180,7 @@ ol.steps li{margin:0 0 3.2pt}
 ul.dots{list-style:none;margin:0;padding:0}
 ul.dots li{position:relative;padding-left:6pt;margin:0 0 3.6pt}
 ul.dots li:before{content:'·';position:absolute;left:0;font-weight:700}
-.cover-title{position:absolute;left:0;right:0;top:22pt;text-align:center;font-family:GmarketSans,sans-serif;font-weight:700;font-size:23.5pt;line-height:1.25;letter-spacing:-0.3pt}
+.cover-title{position:absolute;left:0;right:0;top:22pt;text-align:center;font-family:GmarketSans,sans-serif;font-weight:700;font-size:23.5pt;line-height:1.25;letter-spacing:-0.3pt;white-space:nowrap;overflow:hidden;padding:0 10pt}
 .cover-sub{position:absolute;left:0;right:0;top:56pt;text-align:center;font-family:GmarketSans,sans-serif;font-weight:500;font-size:17.6pt}
 .cover-img{position:absolute;left:18pt;right:18pt;top:92pt;bottom:22pt;display:flex;align-items:center;justify-content:center}
 .cover-img img{max-width:100%;max-height:100%}
@@ -238,7 +238,14 @@ function flowPages(){
   document.body.dataset.flowDone = all.length;
 }
 document.querySelectorAll('.qr .code').forEach(function(e){var q=qrcode(0,'M');q.addData(e.dataset.url);q.make();e.innerHTML=q.createSvgTag({scalable:true,margin:0});});
-document.fonts.ready.then(flowPages);
+// 표지 제목은 한 줄 — 넘치면 글자를 0.5 pt 씩 줄인다(2026-11-30 이사님 "이거 깨지잖아": 'AE-8S 60A 4IN1 V2' 가 두 줄로 꺾여 User Guide 와 겹침)
+function fitCover() {
+  const t = document.querySelector('.cover-title');
+  if (!t) return;
+  let s = 23.5;
+  while (t.scrollWidth > t.clientWidth && s > 12) { s -= 0.5; t.style.fontSize = s + 'pt'; }
+}
+document.fonts.ready.then(function () { fitCover(); flowPages(); });
 """
 
 

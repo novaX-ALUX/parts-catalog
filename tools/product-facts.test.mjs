@@ -314,6 +314,21 @@ test('AF-H7 nano V2: listed after AF-H7 nano (Coming Soon removed 2026-11-24), E
   }
 });
 
+// 2026-11-30 이사님 "깃노바엑스카탈로그에 업로드하고 이전버전은 삭제해. 핀아웃 제대로" — esc/AE-8S-60A-4IN1-V2 v0.0.13 hardware/final_V2
+test('AE-8S 60A 4IN1 V2: replaces the V1 page, FC port = AF-H7 nano V2 ESC port pin for pin, V2 firmware only', () => {
+  const e = product('esc', 'AE-8S-60A-4IN1-V2');
+  assert.ok(!existsSync(new URL('../src/content/esc/AE-8S-60A.md', import.meta.url)), 'V1 AE-8S 60A page removed');
+  const pins = (p, name) => p.pinTable.find((c) => c.name === name).pins.map((x) => `${x.pin}:${x.signal}`).join(' ');
+  // board P2 (final_V2 power A1): 1·2 VBAT · 3·4 GND · 5 SIGNAL_C = M1 · 6 SIGNAL_D = M2 · 7 SIGNAL_B = M3 · 8 SIGNAL_A = M4 · 9 CUR · 10 TEL
+  assert.equal(pins(e, 'FC'), '1:VBAT 2:VBAT 3:GND 4:GND 5:M1 6:M2 7:M3 8:M4 9:CUR 10:TEL');
+  assert.equal(pins(e, 'FC'), pins(product('fc', 'AF-H7-nano-V2'), 'ESC'), 'straight 1:1 cable');
+  assert.equal(pins(e, 'SWD'), '1:3V3 2:GND 3:SWDIO 4:SWCLK', 'Betaflight SWD order');
+  assert.ok(e.firmware.every((f) => f.file.includes('novaX_AE8S_F051')), 'only the STM32F051 V2 images');
+  for (const f of [e.image, e.pinoutImage, ...e.gallery.map((g) => g.src), ...e.firmware.map((x) => x.file), ...e.manuals.map((m) => m.file)]) {
+    assert.ok(existsSync(new URL(`../public${f}`, import.meta.url)), `${f} exists`);
+  }
+});
+
 test('no product links to a private repository for downloads (the FC repo is private)', () => {
   for (const family of ['fc', 'esc', 'gnss', 'motor', 'camera', 'pmu']) {
     for (const f of readdirSync(new URL(`../src/content/${family}/`, import.meta.url)).filter((x) => x.endsWith('.md'))) {
