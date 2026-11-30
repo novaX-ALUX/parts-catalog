@@ -1,6 +1,8 @@
 ---
 name: AE-4S 50A
 ndaa: true
+# 2026-11-30 이사님 "기존거는 내려, v2만 작동하니까" — 카탈로그는 AE-4S 60A 4IN1 V2(AE-4S-60A-4IN1-V2.md)로
+hidden: true
 tagline: Compact 4S ESC for Blade8 Platforms
 image: /images/products/esc_AE-4S-60A-4IN1-V2.png
 gallery:
