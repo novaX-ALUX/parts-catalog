@@ -1,6 +1,8 @@
 ---
 name: AF-H7 nano
 ndaa: true
+# 2026-11-30 이사님 "v2만 남겨놔" — 카탈로그는 AF-H7 nano V2(AF-H7-nano-V2.md)만. 펌웨어 1.2.3 은 Update 화면에 그대로(옛 판 사용자용)
+hidden: true
 tagline: High-Performance H7 Flight Controller · 2–8S LiPo
 image: /images/products/fc_AF-H7-nano.png
 gallery:
