@@ -24,6 +24,7 @@ KO_VALUE = {
         "JST-SH 1.0 mm 10-pin — straight 1:1 cable to the AF-H7 nano V2 ESC port": "JST-SH 1.0 mm 10핀 — AF-H7 nano V2 의 ESC 포트와 1:1 곧은 케이블",
         "DShot150 / 300 / 600, bidirectional DShot, MultiShot, OneShot, PWM": "DShot150 / 300 / 600, 양방향 DShot, MultiShot, OneShot, PWM"},
     "AE-4S-60A-4IN1-V2": {
+        "60 A per motor": "모터마다 60 A", "70 A per motor": "모터마다 70 A",
         "V2 board bench test 2026-11-18 (16 V, 3110 motor, 10-inch prop): 50 A for 10 s with the ESC at 82 °C, 10 A for 3 min holding 63–64 °C":
             "V2 판 시험대 시험 2026-11-18 (16 V · 3110 모터 · 10인치 프롭): 50 A 10초 · ESC 82 °C, 10 A 3분 · 63–64 °C 유지"},
     "AE-6S-60A-FOC-TI": {
@@ -91,8 +92,8 @@ COVER = {"AP-RTK-X20D": "tools/manual/art/AP-RTK-X20D_cover.jpg"}
 OVERVIEW = {
     "AE-4S-50A": {"ko": "4S 32비트 ESC 로 45.5 × 52.2 mm 크기에 연속 50 A 를 냅니다. BLHeli-S · novaX ef 1.0 펌웨어를 지원하며 Blade8 급 기체용입니다.",
                   "en": "Compact 4S 32-bit ESC delivering 50 A continuous in a 45.5 × 52.2 mm footprint. Supports BLHeli-S and novaX ef 1.0 firmware for Blade8-class platforms."},
-    "AE-4S-60A-4IN1-V2": {"ko": "4S 4-in-1 ESC(모터 4개를 한 판에서) V2 판으로, 44.7 × 42.5 mm 판에서 모터마다 연속 50 A · 10초 60 A 를 냅니다. BLHeli-S · Bluejay · novaX ef 1.0 펌웨어를 지원합니다.",
-                          "en": "V2 board of the compact 4S 4-in-1 ESC (four motors on one board): 50 A continuous and 60 A for 10 s per motor on a 44.7 × 42.5 mm board. Supports BLHeli-S, Bluejay and novaX ef 1.0 firmware."},
+    "AE-4S-60A-4IN1-V2": {"ko": "4S 4-in-1 ESC(모터 4개를 한 판에서) V2 판으로, 44.7 × 42.5 mm 판에서 모터마다 연속 60 A · 순간 70 A 를 냅니다. BLHeli-S · Bluejay · novaX ef 1.0 펌웨어를 지원합니다.",
+                          "en": "V2 board of the compact 4S 4-in-1 ESC (four motors on one board): 60 A continuous and 70 A burst per motor on a 44.7 × 42.5 mm board. Supports BLHeli-S, Bluejay and novaX ef 1.0 firmware."},
     "AE-4S-55A": {"ko": "4S 32비트 ESC 로 45.5 × 52.2 mm 크기에 연속 55 A 를 냅니다. BLHeli-S · novaX ef 1.0 펌웨어를 지원하며 Blade8 급 기체용입니다.",
                   "en": "Compact 4S 32-bit ESC delivering 55 A continuous in a 45.5 × 52.2 mm footprint. Supports BLHeli-S and novaX ef 1.0 firmware for Blade8-class platforms."},
     "AE-6S-60A": {"ko": "6S LiPo · 연속 60 A 32비트 ESC 입니다. DShot150/300/600 · MultiShot · OneShot 과 BDShot 텔레메트리를 지원하고 AM32 · novaX ef 1.0 펌웨어로 동작합니다.",
