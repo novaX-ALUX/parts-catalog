@@ -3,15 +3,6 @@ name: AE-6S 60A FOC TI
 ndaa: true
 tagline: TI C2000 Sensorless-FOC ESC · 6S LiPo
 order: 27
-image: /images/products/esc_AE-6S-60A-FOC-TI.png
-gallery:
-  - { src: /images/products/esc_AE-6S-60A-FOC-TI_iso.png, caption: Isometric }
-  - { src: /images/products/esc_AE-6S-60A-FOC-TI_front.png, caption: Front (nav light) }
-  - { src: /images/products/esc_AE-6S-60A-FOC-TI_back.png, caption: Back (arm clamp) }
-  - { src: /images/products/esc_AE-6S-60A-FOC-TI_left.png, caption: Left (motor leads) }
-  - { src: /images/products/esc_AE-6S-60A-FOC-TI_right.png, caption: Right }
-  - { src: /images/products/esc_AE-6S-60A-FOC-TI_top.png, caption: Top }
-  - { src: /images/products/esc_AE-6S-60A-FOC-TI_bottom.png, caption: Bottom }
 manuals:
   - { label: "한국어", file: /manuals/esc_AE-6S-60A-FOC-TI_manual_ko.pdf }
   - { label: English, file: /manuals/esc_AE-6S-60A-FOC-TI_manual_en.pdf }
@@ -37,7 +28,6 @@ description: |
   flash banks in one file) is flashed once over SWD/JTAG with UniFlash; after that the
   application-only .bin is updated in the field over DroneCAN by the resident bootloader —
   no 4-way passthrough is involved.
-  The pictures show the ESC fitted in its arm-clamp case under the novaX AM-4116 motor.
 firmware:
   - kind: "BootApp (Intel HEX · SWD/JTAG)"
     file: /firmware/esc/ae-6s-60a-foc-ti/novaX_AE-6S-60A-FOC-TI_v1.0.46_BootApp_JTAG.hex
