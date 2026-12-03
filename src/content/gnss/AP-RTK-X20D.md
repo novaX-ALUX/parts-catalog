@@ -17,20 +17,53 @@ specs:
   - { key: Comm. Protocol, value: "DroneCAN — position, ardupilot.gnss.RelPosHeading (v1.0.6+) and separate magnetometer data" }
   - { key: I/O Ports, value: "2× MMCX antenna · CAN · UART (RTCM input) · USB-C (MCU) — PPS/EVENT and DEBUG (SWD + console) stay on the board, closed by the case" }
   - { key: PCB, value: "R4 · 33.00 × 45.17 mm · 4 layers · 1.2 mm" }
-  - { key: Firmware, value: "AP_Periph · novaX 1.0.6 · board ID 6205" }
-  - { key: Validation Status, value: "Development and validation complete (2026-11-24). Bench checks 2026-09-22: 230400 save, USB and CAN update, heading through the flight controller" }
+  - { key: Altitude Reference, value: "AMSL on the Korean national geoid KNGeoid24 inside its grid (about 33–39°N, 124–132°E), firmware v1.1.0+ (node parameter GPS_GEOID); the receiver's EGM96 elsewhere" }
+  - { key: Firmware, value: "AP_Periph · novaX 1.1.0 · board ID 6205" }
+  - { key: Validation Status, value: "Development and validation complete (2026-11-24). Bench checks 2026-09-22: 230400 save, USB and CAN update, heading through the flight controller. v1.1.0 (KNGeoid24, 2026-12-03): all 180,320 official geoid nodes checked in the firmware" }
 description: |
-  AP-RTK X20D uses one u-blox ZED-X20D all-band receiver and two antennas for RTK positioning and heading. The STM32 forwards the receiver's position and heading plus separate RM3100 compass measurements over DroneCAN to the flight controller; yaw fusion belongs to the flight controller, not the peripheral MCU. Product images are renders of the enclosure design (case V1.1) with engraved port and LED names; the gallery also shows the R3 PCB CAD renders. Firmware 1.0.6 is supplied for engineering evaluation, not as production or flight-qualified firmware.
+  AP-RTK X20D uses one u-blox ZED-X20D all-band receiver and two antennas for RTK positioning and heading. The STM32 forwards the receiver's position and heading plus separate RM3100 compass measurements over DroneCAN to the flight controller; yaw fusion belongs to the flight controller, not the peripheral MCU. Product images are renders of the enclosure design (case V1.1) with engraved port and LED names; the gallery also shows the R3 PCB CAD renders. Firmware 1.1.0 is supplied for engineering evaluation, not as production or flight-qualified firmware.
 pinoutImage: /images/products/gnss_AP-RTK-X20D_pinout.png
 pinoutNotes: 'Listed from pin 1 (the Pinout image shows each connector as seen and marks pin 1; final R4 board, standard order): ① UART (5V · RX · TX · GND) · ② CAN (5V · CAN_H · CAN_L · GND) · ANT1 · ANT2 (MMCX). PPS/EVENT and DEBUG are on the board only; the case closes them.'
 firmware:
+  - kind: "AP_Periph (DroneCAN update)"
+    file: /firmware/gnss/AP-RTK-X20D/AP-RTK_X20D-v1.1.0.bin
+    version: "1.1.0"
+    date: "2026-12-03"
+    size: "308 KB"
+    sha256: "c5b6a5c3e25dc96759d5a649e40d2ba25b7f53daaf3f9507b28bed6a99d80c76"
+    notes: "Application binary for a DroneCAN update: Mission Planner DroneCAN screen → MAVlink-CAN1 → Update firmware (about 2.5 min expected). Mission Planner reports done after sending the last chunk, so confirm the node shows novaX AP-RTK X20D v1.1.0 afterwards. v1.1.0 reports AMSL on the Korean KNGeoid24 geoid."
+  - kind: "AP_Periph (.apj package)"
+    file: /firmware/gnss/AP-RTK-X20D/AP-RTK_X20D-v1.1.0.apj
+    version: "1.1.0"
+    date: "2026-12-03"
+    size: "341 KB"
+    sha256: "2bb3e047b5396be6f39c159129ecffbf31156316e81b54017ef3dffe01b161e9"
+    notes: "Board ID 6205 application package for the catalog Web Updater → Firmware Update, or any ArduPilot-compatible uploader, over the X20D USB-C port."
+    method: ardupilot
+    webPath: /firmware/gnss/AP-RTK-X20D/AP-RTK_X20D-v1.1.0.apj
+  - kind: "Bootloader + App (merged HEX)"
+    file: /firmware/gnss/AP-RTK-X20D/AP-RTK_X20D-v1.1.0_with_bl.hex
+    version: "1.1.0"
+    date: "2026-12-03"
+    size: "1024 KB"
+    sha256: "5e3eba8db9a21357e0f1f91967c40c8217d31272d09a9b33a04b416c942a923c"
+    notes: "First-article image at 0x08000000 with the unchanged v1.0.5 bootloader, for the catalog Web Updater → DFU Recovery or SWD/ST-Link on a blank board. Raw DFU/SWD does not enforce board ID."
+    method: dfu
+    webPath: /firmware/gnss/AP-RTK-X20D/AP-RTK_X20D-v1.1.0_with_bl.hex
+  - kind: "Release verification (JSON)"
+    file: /firmware/gnss/AP-RTK-X20D/AP-RTK_X20D-v1.1.0-verification.json
+    version: "1.1.0"
+    date: "2026-12-03"
+    size: "10 KB"
+    sha256: "0c3d730a894ee7e7bd14da6b968a2b269c72d13b88c6d2abd2a53e3c2d3342a2"
+    notes: "File sizes and SHA-256 hashes, source patches, KNGeoid24 source and host checks (all 180,320 official geoid nodes exact), and the planned bench checks. Not a flashable image."
   - kind: "AP_Periph (DroneCAN update)"
     file: /firmware/gnss/AP-RTK-X20D/AP-RTK_X20D-v1.0.6.bin
     version: "1.0.6"
     date: "2026-09-22"
     size: "202 KB"
     sha256: "a3cebac9e31272eb0211065c70c1568d9af6bc13549abb8e1cc6bc519ed315b1"
-    notes: "Application binary for a DroneCAN update. Bench: 202 KB in about 50 s through the flight controller's SLCAN port (Mission Planner SLCAN → Update firmware)."
+    notes: "Previous release (rollback). Application binary for a DroneCAN update: Mission Planner DroneCAN → MAVlink-CAN1 → Update firmware (MAVCAN bench: 202 KB in 91–94 s)."
   - kind: "AP_Periph (.apj package)"
     file: /firmware/gnss/AP-RTK-X20D/AP-RTK_X20D-v1.0.6.apj
     version: "1.0.6"
@@ -57,7 +90,8 @@ firmware:
     sha256: "11fac41410e6fc7a6ee122c8e07fc1bfe923e2c9c17c8a7c2980d34169fd2460"
     notes: "File sizes and SHA-256 hashes, source patches, bench results (heading through the flight controller moving-baseline path) and Windows build provenance. Not a flashable image."
 firmwareNotes: |
-  Heading works like AP-RTK dual: the X20D sends its ANT1 → ANT2 baseline (RelPosHeading) and the autopilot computes the heading from GPS1_MB_OFS — see Configuration (ANT1 front, the AP-RTK dual parameters). Earlier versions (v1.0.5 and before) reported heading with ANT1 at the rear. The receiver is moved to 230400 baud once and saved; boards with an older bootloader get the new one from Mission Planner's bootloader update over the X20D USB port. Native Windows GCC 10.2.1 build (Cygwin, no WSL). Product firmware string: novaX AP-RTK X20D v1.0.6; the upstream AP_Periph numeric version remains 1.8.0-dev, so DroneCAN GetNodeInfo can show 1.8. Board ID 6205; never substitute dual (1085) or G5H (6206) images. Raw DFU/SWD does not enforce board ID. The catalog Web Updater is enabled for this target over the USB-C port: Firmware Update takes the .apj (bench 2026-09-22: MAVLink reboot to bootloader, program, CRC match, 40 parameters preserved) and DFU Recovery takes the merged .hex (bench: buttonless 🛠 Enter DFU reached 0483:DF11 in 2.1 s, then erase, write and verify). A DroneCAN update with the .bin over the flight controller's SLCAN port stays the field path (about 46 s).
+  v1.1.0 (2026-12-03): inside Korea the node reports AMSL = ellipsoid height − KNGeoid24 (NGII national geoid, the official grid built in losslessly) instead of the receiver's low-resolution EGM96 — Seoul −43 cm, Incheon −52 cm, Jeju +23 cm, Ulleungdo −1.15 m. The node parameter GPS_GEOID = 0 restores the receiver value. No flight-controller change; keep GPS_DRV_OPTIONS bit 4 (16) off so the autopilot uses AMSL. Bootloader unchanged. v1.0.6 stays listed for rollback.
+  Heading works like AP-RTK dual: the X20D sends its ANT1 → ANT2 baseline (RelPosHeading) and the autopilot computes the heading from GPS1_MB_OFS — see Configuration (ANT1 front, the AP-RTK dual parameters). Earlier versions (v1.0.5 and before) reported heading with ANT1 at the rear. The receiver is moved to 230400 baud once and saved; boards with an older bootloader get the new one from Mission Planner's bootloader update over the X20D USB port. Native Windows GCC 10.2.1 build (Cygwin, no WSL). Product firmware string: novaX AP-RTK X20D v1.1.0; the upstream AP_Periph numeric version remains 1.8.0-dev, so DroneCAN GetNodeInfo can show 1.8. Board ID 6205; never substitute dual (1085) or G5H (6206) images. Raw DFU/SWD does not enforce board ID. The catalog Web Updater is enabled for this target over the USB-C port: Firmware Update takes the .apj (bench 2026-09-22: MAVLink reboot to bootloader, program, CRC match, 40 parameters preserved) and DFU Recovery takes the merged .hex (bench: buttonless 🛠 Enter DFU reached 0483:DF11 in 2.1 s, then erase, write and verify). The field path is a DroneCAN update with the .bin from Mission Planner's DroneCAN screen over MAVlink-CAN1 (not SLCAN, which takes over the flight controller link): 202 KB took 91–94 s on the bench; v1.1.0 (308 KB) about 2.5 min.
 configImages:
   - { src: /images/products/gnss_AP-RTK-X20D_antenna-setup.png, caption: "Antenna placement & wiring — Master (ANT1) front, Slave (ANT2) rear, ≥ 500 mm apart" }
   - { src: /images/products/gnss_AP-RTK-dual_offset-convention.png, caption: "Moving-baseline offset sign convention (X / Y / Z)" }

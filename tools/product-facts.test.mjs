@@ -56,20 +56,23 @@ test('X20D is a separate product with its own heading contract', () => {
   const pv = (p) => p.configParams.map((c) => [c.name, c.value]);
   assert.deepEqual(pv(x20), pv(product('gnss', 'AP-RTK-dual')), 'X20D uses the AP-RTK dual parameter set');
   // 2026-11-24 이사님 "개발완료됐고 검증도 됐어" — no engineering-release / pending wording left on the page.
-  assert.doesNotMatch(x20.firmwareNotes, /engineering release|not yet verified/);
+  assert.doesNotMatch(x20.firmwareNotes, /engineering release|not yet verified|pending/);
   assert.match(spec(x20, 'Validation Status'), /^Development and validation complete/);
   assert.match(x20.firmwareNotes, /6205/);
   assert.match(x20.firmwareNotes, /upstream AP_Periph numeric version remains 1\.8/);
-  assert.equal(x20.firmware.length, 4);
+  // v1.1.0 (2026-12-03, KNGeoid24 AMSL) first, v1.0.6 kept for rollback: four files each.
+  assert.equal(x20.firmware.length, 8);
+  assert.deepEqual([...new Set(x20.firmware.map((fw) => fw.version))], ['1.1.0', '1.0.6']);
+  assert.match(spec(x20, 'Firmware'), /novaX 1\.1\.0/);
   // Browser flashing is allowed only on the two paths verified on real hardware
   // 2026-09-22: .apj over the USB-C ArduPilot bootloader (MAVLink reboot, program,
   // CRC match) and the merged .hex over ROM DFU (buttonless Enter DFU, 0483:DF11).
-  // The DroneCAN .bin goes over the flight controller's SLCAN port, and the
-  // verification JSON is not an image -- neither may offer a browser flash.
+  // The DroneCAN .bin goes through Mission Planner MAVlink-CAN1 (the flight
+  // controller's CAN forwarding), and the verification JSON is not an image --
+  // neither may offer a browser flash.
   const x20Method = { '.apj': 'ardupilot', '_with_bl.hex': 'dfu' };
   for (const fw of x20.firmware) {
-    assert.equal(fw.version, '1.0.6');
-    assert.match(fw.file, /^\/firmware\/gnss\/AP-RTK-X20D\/AP-RTK_X20D-v1\.0\.6/);
+    assert.match(fw.file, new RegExp('^/firmware/gnss/AP-RTK-X20D/AP-RTK_X20D-v' + fw.version.replace(/\./g, '\\.')));
     assert.match(fw.sha256, /^[0-9a-f]{64}$/);
     const expected = Object.entries(x20Method).find(([suffix]) => fw.file.endsWith(suffix))?.[1];
     assert.equal(fw.method, expected, `Only a hardware-verified flash path may be enabled: ${fw.file}`);

@@ -1,0 +1,160 @@
+{
+  "board": "AP-RTK_X20D",
+  "board_id": 6205,
+  "version": "1.1.0",
+  "qualification": "engineering; built and host-verified 2026-12-03; bench (MAVlink-CAN1 update, geoid in use) and outdoor/flight checks pending",
+  "supersedes": "1.0.6: inside the NGII KNGeoid24 grid (about 33-39N, 124-132E) AMSL = ellipsoid height - KNGeoid24 N instead of the receiver built-in low-resolution EGM96 (change in Korea: Seoul -43 cm, Incheon -52 cm, Jeju +23 cm, Ulleungdo -1.15 m). Outside the grid or with node parameter GPS_GEOID = 0 the receiver value is used as before. Heading, UART, CAN and bootloader unchanged.",
+  "product_string": "novaX AP-RTK X20D v1.1.0",
+  "upstream_numeric_version": "1.8.0-dev",
+  "compiler": "Windows arm-none-eabi-gcc.exe 10.2.1 (10-2020-q4-major); Cygwin, no WSL; built on white",
+  "ardupilot_base_commit": "f44c9f9c774581f34e128351aab2eb7d5329584a",
+  "geoid": {
+    "model": "KNGeoid24",
+    "source": "NGII map.ngii.go.kr geoid download KNGeoid24.zip",
+    "source_sha256": "c37d06b0eb7dc97d68194437a9991724e167318be39b0307cc2d912f8a264757",
+    "nodes": "368 x 490, 0.01636 deg",
+    "storage": "lossless per-row Rice-coded second differences, 106746 B + 1840 B index",
+    "interpolation": "bilinear",
+    "parameter": "GPS_GEOID (1 = Korean national geoid, default; 0 = receiver model)"
+  },
+  "source_patches": {
+    "source/ardupilot-x20d-driver.patch": "X20D GPS driver (as v1.0.6) plus the Korean geoid: AP_GPS_KRGeoid.{h,cpp}, generated AP_GPS_KRGeoid_table.h, GPS_Backend::set_heights_mm, GPS_GEOID (AP_GPS index 60), AP_GPS_KR_GEOID_ENABLED; diff against the base commit plus the three new files",
+    "source/ardupilot-base-origin..f44c9f9c77.patch": "the three base commits not on GitHub (0b7e848e2f X20D v1.0.2, efbc7947e1 and f44c9f9c77 AF-H7E_CR), git format-patch from origin/novax-workspace"
+  },
+  "build_tree_other_uncommitted_files": {
+    "note": "tracked paths changed by other work in the shared tree at build time; not part of the patches above. DroneCAN DSDL uavcan/protocol/debug was restored from git because the Syncthing ignore rule (?d)(?i)Debug had removed it on white.",
+    "files": {
+      "Tools/AP_Bootloader/AP_Bootloader.cpp": "0dd0388a0ed1a5e074e0bebfe838f50043321134909f15000dd6beddeeb0a7f8",
+      "Tools/AP_Bootloader/bl_protocol.cpp": "db183c6c721f3ddef3f3bc33a999aaabb38a73ad5703780f6be4771dd41847c6",
+      "Tools/AP_Bootloader/can.cpp": "a7bd1f1aadd84e59b301b5ca2ba8f89e89e3aec2005f623f4c9495bdeab836df",
+      "Tools/debug/99-blackmagic.rules": "deleted in working tree",
+      "Tools/debug/README.md": "deleted in working tree",
+      "Tools/debug/crash_debugger.py": "deleted in working tree",
+      "Tools/debug/crash_dump.scr": "deleted in working tree",
+      "Tools/debug/gdb-black-magic.init": "deleted in working tree",
+      "Tools/debug/gdb-openocd-esp32.init": "deleted in working tree",
+      "Tools/debug/gdb-openocd.init": "deleted in working tree",
+      "Tools/debug/gdb_crashdump.sh": "deleted in working tree",
+      "Tools/debug/openocd-h7.cfg": "deleted in working tree",
+      "Tools/debug/openocd.cfg": "deleted in working tree",
+      "Tools/novax/README.md": "9528d6064e8830f51bd08f49bcb3b8ad454aa5073d6b643a22781e0f7bdc22e1",
+      "Tools/novax/build_ap.sh": "d496584ffeb51161e24b7cc2415b0c37c817f6d13a9dbafdb613b81cdd71206b",
+      "Tools/novax/install_toolchain.sh": "006247437917be430921142eb3aa9c4b66d9eb7aea33110ebc3d601a63c50cba",
+      "Tools/novax/package_fw.sh": "af169aa228f7699ff76544f0c9df496fca124ead74110fce17ed92774d8929cd",
+      "Tools/novax/test_build_guards.py": "7ca2064d61254dbf9c5f1443d542737679825f376b4aa5acb0a61e23057a84b7",
+      "Tools/novax/toolchain.sh": "e769c5374ee604450b09b5bf45ae2fbf22a8e88209d1d7e0019d810d32c4a03d",
+      "libraries/AP_HAL_ChibiOS/Util.cpp": "0488bf701c1d914c64a7d309dda61b83f2444074f0010ffd9b86fb810c8bdba3",
+      "libraries/AP_HAL_ChibiOS/hwdef/common/board.c": "b471bf6fec7a0b6b2f16b8132316c0364dbeddf095419db112ce297466726c89",
+      "libraries/AP_HAL_ChibiOS/hwdef/common/flash.c": "ae6fd3bc52931249bc6573cb7d1d7660e710b22d4c68d1b4eb66d992ff712f51",
+      "libraries/AP_HAL_ChibiOS/hwdef/common/flash.h": "60a46df6df6e966276992c57781bcd0e029391d33c3926b78cd4b9c9a2a617c0",
+      "libraries/AP_Mount/AP_Mount.cpp": "847c2feeba78c8fa8eb0da5937f5df6974218468b7737f203f3eb10d7f1c08bf",
+      "libraries/AP_Mount/AP_Mount.h": "21fdd4b12c433f7f822daadfbbb859b9f187b30066cb04f55f9c8a562d04d8bb",
+      "libraries/AP_Mount/AP_Mount_Backend.cpp": "9859540754cf9bb259fd4abdeed685fb3b780c0915ded0f6e25b5c2113a0df5c",
+      "libraries/AP_Mount/AP_Mount_Backend.h": "8c5319b766098e8f514286d2f25dd2c32f0d00f3135b8c241c4b67ffc83c62ca",
+      "libraries/AP_Mount/AP_Mount_Gremsy.cpp": "fd53dc97b8058a25cd981f67825f056b2af069a5a6f0187a64f55e9d1b4fcafb",
+      "libraries/AP_Mount/AP_Mount_Gremsy.h": "87795dc9bd046b3bce8d599640243a485364da59335508e8ed54bac0c5076384",
+      "libraries/AP_Mount/AP_Mount_Params.cpp": "86bc0c24aaa0ded0e64f025eb742d27331c0e4c5db92254954b72f3bad4dd0ca",
+      "libraries/AP_Mount/AP_Mount_Params.h": "a7279db8b6245285b3e776f05852fe715f21ba54ea7949e57043347fce9a4038",
+      "libraries/AP_Mount/AP_Mount_config.h": "f5f76c7da2b25451518e7c238eae6e56162a27403b5901eb0860cb28d93b6b33",
+      "libraries/GCS_MAVLink/GCS.h": "924f335d913c50332a596a7c23ab72165db73ffb972bbe5fb762a5fdffa6046e",
+      "libraries/GCS_MAVLink/GCS_MAVLink.cpp": "9aa9b6915e9359bfb164ffa8f5131333dae753a8c5d0b44aba61a52023e49734",
+      "libraries/GCS_MAVLink/GCS_Signing.cpp": "0a12027ad7186078658d2a936407eaf33e2531716d2aba84e9b6d54b39d8a7e8",
+      "libraries/GCS_MAVLink/MAVLink_routing.cpp": "5b07a0da1cad7e714c57fade9a7290cada1759eaa2b437ca4ea6bb02165e84c6",
+      "libraries/GCS_MAVLink/MAVLink_routing.h": "68aeee23236aa28bb45a0be610d49a5b55462ecf1e813f307dece2ca2668ea96",
+      "modules/ChibiOS": "submodule 88b84600b with local changes",
+      "modules/CrashDebug": "submodule 5999650 with local changes",
+      "modules/gbenchmark": "submodule d572f47 with local changes",
+      "modules/waf": "submodule 35eadbb6 with local changes"
+    }
+  },
+  "bootloader_sha256": "de02a3541f80478cc3ce040783b02bf1bea68dd87f4082658bb96ed16c7a3b1a",
+  "bootloader_note": "unchanged from v1.0.5/v1.0.6 (prebuilt Tools/bootloaders/AP-RTK_X20D_bl.bin embedded in ROMFS)",
+  "flash": {
+    "app_bytes": 315848,
+    "used_bytes": 315844,
+    "free_bytes": 142904,
+    "app_area_bytes": 458752
+  },
+  "product_files": {
+    "VERSION": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8",
+    "ardupilot/hwdef.dat": "1f6efff9a59bdeaa35f7a1653a1c66cd2acc77eca7f61551f184cc921538e2c8",
+    "ardupilot/hwdef-bl.dat": "8e7483171df8ef9dda04a3c8beea6fbdfdd05a609d8e685b64932d9367ffca15",
+    "geoid/source/KNGeoid24.zip": "c37d06b0eb7dc97d68194437a9991724e167318be39b0307cc2d912f8a264757",
+    "geoid/make_kr_geoid_table.py": "df11abdffd1986bb2d8a91ca37165062f22121f4379e3134786e0439c3a3a4fe"
+  },
+  "host_checks": {
+    "verify_fw_full_runs": "224/224 x 3 with --build-dir/--package-dir",
+    "geoid": [
+      "all 180320 official KNGeoid24 nodes exact (0 mm)",
+      "5000 random points within 0.50 mm of bilinear on the official grid",
+      "north/east edges inside, 8 outside points fall back to the receiver",
+      "GPS_GEOID 0/1 and below-geoid heights",
+      "UBX PVT and POSLLH heights go through set_heights_mm"
+    ],
+    "fc_regression": "AF-H7E ArduPlane compiled and linked against the same shared AP_GPS (2026-12-03)"
+  },
+  "update_paths": {
+    "DroneCAN (.bin)": "Mission Planner DroneCAN -> MAVlink-CAN1 -> Update firmware; MP serves the file as fw.bin and reports done after the last chunk, so check the version afterwards; expected about 2.5 min (v1.0.6: 91-94 s for 202 KB)",
+    "USB-C (.apj)": "catalog Web Updater Firmware Update",
+    "DFU (_with_bl.hex)": "catalog DFU Recovery or SWD"
+  },
+  "bench_pending": [
+    "MAVlink-CAN1 update alternating v1.0.6 <-> v1.1.0, 3 in a row, version/parameters/GPS_GEOID checked each time",
+    "x20d_usb_probe.py gps: geoid line = KNGeoid24 (<= 2 mm) on the X20D USB and the FC port; GPS_GEOID = 0 -> receiver model",
+    "outdoor RTK at a national control point and flight logs"
+  ],
+  "files": [
+    {
+      "name": "AP-RTK_X20D-v1.1.0.apj",
+      "bytes": 348800,
+      "sha256": "2bb3e047b5396be6f39c159129ecffbf31156316e81b54017ef3dffe01b161e9"
+    },
+    {
+      "name": "AP-RTK_X20D-v1.1.0.bin",
+      "bytes": 315848,
+      "sha256": "c5b6a5c3e25dc96759d5a649e40d2ba25b7f53daaf3f9507b28bed6a99d80c76"
+    },
+    {
+      "name": "AP-RTK_X20D-v1.1.0.hex",
+      "bytes": 888448,
+      "sha256": "41d0833bf02d06084ad252ff746bf296dc0ccaf65f4a9658d528711bec5e598d"
+    },
+    {
+      "name": "AP-RTK_X20D-v1.1.0_with_bl.hex",
+      "bytes": 1048920,
+      "sha256": "5e3eba8db9a21357e0f1f91967c40c8217d31272d09a9b33a04b416c942a923c"
+    },
+    {
+      "name": "AP-RTK_X20D_bl.bin",
+      "bytes": 29232,
+      "sha256": "de02a3541f80478cc3ce040783b02bf1bea68dd87f4082658bb96ed16c7a3b1a"
+    },
+    {
+      "name": "AP-RTK_X20D_bl.elf",
+      "bytes": 173720,
+      "sha256": "fce41f748dc32eb6e8643b9886eb8e751af9019474eff799987e587da9975f5c"
+    },
+    {
+      "name": "AP-RTK_X20D_bl.hex",
+      "bytes": 82266,
+      "sha256": "308542437bef555cc701866813e93d9f1937194d5af3ada80a28616a28f76234"
+    },
+    {
+      "name": "manifest_AP-RTK_X20D-v1.1.0.txt",
+      "bytes": 505,
+      "sha256": "fe3e7fa1dcba8d1e6b0887874013b6c47f4dbaa7aa6415c37cf6fc8804381936"
+    }
+  ],
+  "source_files": [
+    {
+      "name": "source/ardupilot-x20d-driver.patch",
+      "bytes": 560492,
+      "sha256": "e68215fb180918e4a98c9af0e50b67421b356811682ded57b75c47216d42f5f5"
+    },
+    {
+      "name": "source/ardupilot-base-origin..f44c9f9c77.patch",
+      "bytes": 25830,
+      "sha256": "fc19f858d670dfed83e357dff1b94c475ae5c3605a0b6cef6cc6c76ac53166ad"
+    }
+  ]
+}
