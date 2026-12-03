@@ -59,11 +59,12 @@ test('X20D is a separate product with its own heading contract', () => {
   assert.doesNotMatch(x20.firmwareNotes, /engineering release|not yet verified|pending/);
   assert.match(spec(x20, 'Validation Status'), /^Development and validation complete/);
   assert.match(x20.firmwareNotes, /6205/);
-  assert.match(x20.firmwareNotes, /upstream AP_Periph numeric version remains 1\.8/);
-  // v1.1.0 (2026-12-03, KNGeoid24 AMSL) first, v1.0.6 kept for rollback: four files each.
+  // v1.1.1+: GetNodeInfo carries the product version (Mission Planner Name and SW Version columns).
+  assert.match(x20.firmwareNotes, /DroneCAN GetNodeInfo reports 1\.1\.1/);
+  // v1.1.1 (2026-12-03, KNGeoid24 AMSL, version shown in DroneCAN) first, v1.0.6 kept for rollback: four files each.
   assert.equal(x20.firmware.length, 8);
-  assert.deepEqual([...new Set(x20.firmware.map((fw) => fw.version))], ['1.1.0', '1.0.6']);
-  assert.match(spec(x20, 'Firmware'), /novaX 1\.1\.0/);
+  assert.deepEqual([...new Set(x20.firmware.map((fw) => fw.version))], ['1.1.1', '1.0.6']);
+  assert.match(spec(x20, 'Firmware'), /novaX 1\.1\.1/);
   // Browser flashing is allowed only on the two paths verified on real hardware
   // 2026-09-22: .apj over the USB-C ArduPilot bootloader (MAVLink reboot, program,
   // CRC match) and the merged .hex over ROM DFU (buttonless Enter DFU, 0483:DF11).

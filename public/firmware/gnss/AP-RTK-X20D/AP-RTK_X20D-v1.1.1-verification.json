@@ -1,28 +1,33 @@
 {
   "board": "AP-RTK_X20D",
   "board_id": 6205,
-  "version": "1.1.0",
-  "qualification": "engineering; built and host-verified 2026-12-03; bench (MAVlink-CAN1 update, geoid in use) and outdoor/flight checks pending",
-  "supersedes": "1.0.6: inside the NGII KNGeoid24 grid (about 33-39N, 124-132E) AMSL = ellipsoid height - KNGeoid24 N instead of the receiver built-in low-resolution EGM96 (change in Korea: Seoul -43 cm, Incheon -52 cm, Jeju +23 cm, Ulleungdo -1.15 m). Outside the grid or with node parameter GPS_GEOID = 0 the receiver value is used as before. Heading, UART, CAN and bootloader unchanged.",
-  "product_string": "novaX AP-RTK X20D v1.1.0",
-  "upstream_numeric_version": "1.8.0-dev",
+  "version": "1.1.1",
+  "qualification": "engineering; built and host-verified 2026-12-03; indoor update and outdoor/flight checks by the test pilot",
+  "supersedes": "1.1.0: same firmware behaviour (KNGeoid24 AMSL inside Korea, GPS_GEOID) plus the version shown in the Mission Planner DroneCAN screen: node name \"AP-RTK X20D v1.1.1\" and GetNodeInfo software version 1.1 with vcs_commit 0x1 (MP shows 1.1.1). v1.1.0 showed only \"AP-RTK X20D\" and 1.8.<git hash>.",
+  "product_string": "novaX AP-RTK X20D v1.1.1",
+  "dronecan_node_name": "AP-RTK X20D v1.1.1",
+  "dronecan_software_version": {
+    "major": 1,
+    "minor": 1,
+    "vcs_commit": "0x1",
+    "mission_planner_shows": "1.1.1"
+  },
+  "upstream_numeric_version": "1.8.0-dev (AP::fwversion, no longer sent in GetNodeInfo on this board)",
   "compiler": "Windows arm-none-eabi-gcc.exe 10.2.1 (10-2020-q4-major); Cygwin, no WSL; built on white",
   "ardupilot_base_commit": "f44c9f9c774581f34e128351aab2eb7d5329584a",
   "geoid": {
     "model": "KNGeoid24",
-    "source": "NGII map.ngii.go.kr geoid download KNGeoid24.zip",
     "source_sha256": "c37d06b0eb7dc97d68194437a9991724e167318be39b0307cc2d912f8a264757",
     "nodes": "368 x 490, 0.01636 deg",
-    "storage": "lossless per-row Rice-coded second differences, 106746 B + 1840 B index",
-    "interpolation": "bilinear",
+    "storage": "lossless per-row Rice-coded second differences",
     "parameter": "GPS_GEOID (1 = Korean national geoid, default; 0 = receiver model)"
   },
   "source_patches": {
-    "source/ardupilot-x20d-driver.patch": "X20D GPS driver (as v1.0.6) plus the Korean geoid: AP_GPS_KRGeoid.{h,cpp}, generated AP_GPS_KRGeoid_table.h, GPS_Backend::set_heights_mm, GPS_GEOID (AP_GPS index 60), AP_GPS_KR_GEOID_ENABLED; diff against the base commit plus the three new files",
-    "source/ardupilot-base-origin..f44c9f9c77.patch": "the three base commits not on GitHub (0b7e848e2f X20D v1.0.2, efbc7947e1 and f44c9f9c77 AF-H7E_CR), git format-patch from origin/novax-workspace"
+    "source/ardupilot-x20d-driver.patch": "X20D GPS driver, Korean geoid (AP_GPS_KRGeoid + table, set_heights_mm, GPS_GEOID) and Tools/AP_Periph/can.cpp GetNodeInfo version override (AP_PERIPH_SW_VERSION_*), against the base commit plus the three new files",
+    "source/ardupilot-base-origin..f44c9f9c77.patch": "the three base commits not on GitHub (0b7e848e2f, efbc7947e1, f44c9f9c77), git format-patch from origin/novax-workspace"
   },
   "build_tree_other_uncommitted_files": {
-    "note": "tracked paths changed by other work in the shared tree at build time; not part of the patches above. DroneCAN DSDL uavcan/protocol/debug was restored from git because the Syncthing ignore rule (?d)(?i)Debug had removed it on white.",
+    "note": "tracked paths changed by other work in the shared tree at build time; not part of the patches above",
     "files": {
       "Tools/AP_Bootloader/AP_Bootloader.cpp": "0dd0388a0ed1a5e074e0bebfe838f50043321134909f15000dd6beddeeb0a7f8",
       "Tools/AP_Bootloader/bl_protocol.cpp": "db183c6c721f3ddef3f3bc33a999aaabb38a73ad5703780f6be4771dd41847c6",
@@ -68,61 +73,54 @@
     }
   },
   "bootloader_sha256": "de02a3541f80478cc3ce040783b02bf1bea68dd87f4082658bb96ed16c7a3b1a",
-  "bootloader_note": "unchanged from v1.0.5/v1.0.6 (prebuilt Tools/bootloaders/AP-RTK_X20D_bl.bin embedded in ROMFS)",
+  "bootloader_note": "unchanged from v1.0.5/v1.0.6/v1.1.0",
   "flash": {
-    "app_bytes": 315848,
-    "used_bytes": 315844,
-    "free_bytes": 142904,
+    "app_bytes": 315832,
+    "used_bytes": 315824,
+    "free_bytes": 142920,
     "app_area_bytes": 458752
   },
   "product_files": {
-    "VERSION": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8",
-    "ardupilot/hwdef.dat": "1f6efff9a59bdeaa35f7a1653a1c66cd2acc77eca7f61551f184cc921538e2c8",
+    "VERSION": "cc52f678848b814373757b460383bf61960e4943c203735adde0a350b3e50989",
+    "ardupilot/hwdef.dat": "7e66c2fad927c176e597cce7f9833ef3c14d202701ce62a3d10cb6507bb7e4b0",
     "ardupilot/hwdef-bl.dat": "8e7483171df8ef9dda04a3c8beea6fbdfdd05a609d8e685b64932d9367ffca15",
     "geoid/source/KNGeoid24.zip": "c37d06b0eb7dc97d68194437a9991724e167318be39b0307cc2d912f8a264757",
     "geoid/make_kr_geoid_table.py": "df11abdffd1986bb2d8a91ca37165062f22121f4379e3134786e0439c3a3a4fe"
   },
   "host_checks": {
-    "verify_fw_full_runs": "224/224 x 3 with --build-dir/--package-dir",
-    "geoid": [
-      "all 180320 official KNGeoid24 nodes exact (0 mm)",
-      "5000 random points within 0.50 mm of bilinear on the official grid",
-      "north/east edges inside, 8 outside points fall back to the receiver",
-      "GPS_GEOID 0/1 and below-geoid heights",
-      "UBX PVT and POSLLH heights go through set_heights_mm"
-    ],
-    "fc_regression": "AF-H7E ArduPlane compiled and linked against the same shared AP_GPS (2026-12-03)"
+    "verify_fw_full_runs": "227/227 x 3 with --build-dir/--package-dir",
+    "mutation": "VERSION 1.1.2 against the 1.1.1 hwdef -> both VERSION checks FAIL (207/209)",
+    "new_checks": [
+      "VERSION DroneCAN node name carries VERSION",
+      "VERSION GetNodeInfo shows major.minor.patch in Mission Planner",
+      "IMAGE DroneCAN node name with version"
+    ]
   },
   "update_paths": {
-    "DroneCAN (.bin)": "Mission Planner DroneCAN -> MAVlink-CAN1 -> Update firmware; MP serves the file as fw.bin and reports done after the last chunk, so check the version afterwards; expected about 2.5 min (v1.0.6: 91-94 s for 202 KB)",
+    "DroneCAN (.bin)": "Mission Planner DroneCAN -> MAVlink-CAN1 -> Update firmware; afterwards the Name column reads AP-RTK X20D v1.1.1 and SW Version 1.1.1",
     "USB-C (.apj)": "catalog Web Updater Firmware Update",
     "DFU (_with_bl.hex)": "catalog DFU Recovery or SWD"
   },
-  "bench_pending": [
-    "MAVlink-CAN1 update alternating v1.0.6 <-> v1.1.0, 3 in a row, version/parameters/GPS_GEOID checked each time",
-    "x20d_usb_probe.py gps: geoid line = KNGeoid24 (<= 2 mm) on the X20D USB and the FC port; GPS_GEOID = 0 -> receiver model",
-    "outdoor RTK at a national control point and flight logs"
-  ],
   "files": [
     {
-      "name": "AP-RTK_X20D-v1.1.0.apj",
-      "bytes": 348800,
-      "sha256": "2bb3e047b5396be6f39c159129ecffbf31156316e81b54017ef3dffe01b161e9"
+      "name": "AP-RTK_X20D-v1.1.1.apj",
+      "bytes": 348776,
+      "sha256": "0a2fd34b047cdd6b2c25cc79680d1d90a78e860985ea94c7157789eb578516e4"
     },
     {
-      "name": "AP-RTK_X20D-v1.1.0.bin",
-      "bytes": 315848,
-      "sha256": "c5b6a5c3e25dc96759d5a649e40d2ba25b7f53daaf3f9507b28bed6a99d80c76"
+      "name": "AP-RTK_X20D-v1.1.1.bin",
+      "bytes": 315832,
+      "sha256": "31316dc5f999a3e92f093d7d7e396474fcfa42fab69d158f35de62116aa5af9b"
     },
     {
-      "name": "AP-RTK_X20D-v1.1.0.hex",
-      "bytes": 888448,
-      "sha256": "41d0833bf02d06084ad252ff746bf296dc0ccaf65f4a9658d528711bec5e598d"
+      "name": "AP-RTK_X20D-v1.1.1.hex",
+      "bytes": 888403,
+      "sha256": "0bffc21392840539b5bbf7648b368f6c2e83b030fa6f21120d35f8e6894bfb9a"
     },
     {
-      "name": "AP-RTK_X20D-v1.1.0_with_bl.hex",
-      "bytes": 1048920,
-      "sha256": "5e3eba8db9a21357e0f1f91967c40c8217d31272d09a9b33a04b416c942a923c"
+      "name": "AP-RTK_X20D-v1.1.1_with_bl.hex",
+      "bytes": 1048876,
+      "sha256": "5c984a450407180a821556ba12bd7be13023fbfab0fe075a36894764e1d993a4"
     },
     {
       "name": "AP-RTK_X20D_bl.bin",
@@ -140,16 +138,16 @@
       "sha256": "308542437bef555cc701866813e93d9f1937194d5af3ada80a28616a28f76234"
     },
     {
-      "name": "manifest_AP-RTK_X20D-v1.1.0.txt",
+      "name": "manifest_AP-RTK_X20D-v1.1.1.txt",
       "bytes": 505,
-      "sha256": "fe3e7fa1dcba8d1e6b0887874013b6c47f4dbaa7aa6415c37cf6fc8804381936"
+      "sha256": "77c2584f8498ec5fc23ee5cd455df1a01c0cd857c18ef7ddd4bf8ef2592a7f1d"
     }
   ],
   "source_files": [
     {
       "name": "source/ardupilot-x20d-driver.patch",
-      "bytes": 560492,
-      "sha256": "e68215fb180918e4a98c9af0e50b67421b356811682ded57b75c47216d42f5f5"
+      "bytes": 561992,
+      "sha256": "f0aae4fb9a189f1f0d27ca6985e361cc2ada82f80473521a7ab7ce6398ff0722"
     },
     {
       "name": "source/ardupilot-base-origin..f44c9f9c77.patch",
