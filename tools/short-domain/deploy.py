@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-r"""짧은 주소 연결기(site/_worker.js)를 Cloudflare Pages 프로젝트 novax-alux 에 올린다 — Cloudflare API 직접(wrangler 없이).
+r"""짧은 주소 연결기(site/_worker.js)를 Cloudflare Pages 프로젝트 novaxalux 에 올린다 — Cloudflare API 직접(wrangler 없이).
    white 에서는 npx wrangler 가 npm 임시 폴더 지우기에서 멈춰(2026-12-04) API 로 한다. 열쇠는 0_env\.env 에서 읽고 출력하지 않는다.
    쓰기: python tools/short-domain/deploy.py   (몇 번 돌려도 같다 — 프로젝트가 있으면 만들기는 건너뜀)"""
 import json
@@ -8,7 +8,7 @@ import urllib.error
 import urllib.request
 import uuid
 
-PROJECT = "novax-alux"
+PROJECT = "novaxalux"
 HERE = os.path.dirname(os.path.abspath(__file__))
 env = {}
 for ln in open(r"D:\1_Work\1_project\0_env\.env", encoding="utf-8"):
