@@ -12,6 +12,7 @@
 import json
 import os
 import re
+import sys
 
 import matplotlib
 matplotlib.use("Agg")
@@ -141,13 +142,27 @@ def crop_px(img, box, pad_x, pad_y=None, pad_bottom=None):
 
 
 def region(img, x0, x1, y0, y1):
-    """그림 배열의 (x0, x1, y0, y1) 구역 — 그림 밖은 흰색."""
+    """그림 배열의 (x0, x1, y0, y1) 구역 — 그림 밖은 흰색.
+    구역 가장자리에 제품이 걸리면(잘림) 경고를 낸다 — 2026-12-07 H7E 앞면이 옛 렌더 크기의 고정 숫자로 잘린 채 올라감."""
     x0, x1, y0, y1 = int(round(x0)), int(round(x1)), int(round(y0)), int(round(y1))
     h, w = img.shape[:2]
     out = np.full((y1 - y0, x1 - x0, img.shape[2]), 255, dtype=img.dtype)
     sx0, sx1, sy0, sy1 = max(0, x0), min(w, x1), max(0, y0), min(h, y1)
     out[sy0 - y0:sy1 - y0, sx0 - x0:sx1 - x0] = img[sy0:sy1, sx0:sx1]
+    ink = img[..., :3].min(axis=2) < 245                               # 흰 바탕이 아닌 칸 = 제품
+    cut = [nm for nm, inside, edge in (("left", sx0 > 0, ink[sy0:sy1, sx0]), ("right", sx1 < w, ink[sy0:sy1, sx1 - 1]),
+                                         ("top", sy0 > 0, ink[sy0, sx0:sx1]), ("bottom", sy1 < h, ink[sy1 - 1, sx0:sx1]))
+           if inside and edge.any()]
+    if cut:
+        print("⚠ 그림 잘림(%s): 구역 %s · 제품 테두리 %s — fit_region 으로 자르기" % ("·".join(cut), (x0, x1, y0, y1), fit_region(img, 0)),
+              file=sys.stderr)
     return out
+
+
+def fit_region(img, pad=40):
+    """제품(흰 바탕이 아닌 칸)을 다 담는 구역 (x0, x1, y0, y1) + 둘레 여유 pad px — 렌더 크기가 바뀌어도 안 잘린다."""
+    ys, xs = np.nonzero(img[..., :3].min(axis=2) < 245)
+    return (int(xs.min()) - pad, int(xs.max()) + 1 + pad, int(ys.min()) - pad, int(ys.max()) + 1 + pad)
 
 
 def hstack(imgs, height, gap=60):

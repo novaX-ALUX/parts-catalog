@@ -19,7 +19,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from pinout_style import BLUE, INK, RED, W, Sheet, conn_cells, load_rgb, pin_table, region, subtitle  # noqa: E402
+from pinout_style import BLUE, INK, RED, W, Sheet, conn_cells, fit_region, load_rgb, pin_table, region, subtitle  # noqa: E402
 
 CAT = os.path.normpath(os.path.join(HERE, "..", ".."))
 REPO = os.path.normpath(os.path.join(CAT, "..", ".."))
@@ -97,7 +97,7 @@ upper = sorted([h for h in fs if (h[2] + h[3]) / 2 > -44.0], key=lambda h: h[0])
 lower = sorted([h for h in fs if (h[2] + h[3]) / 2 <= -44.0], key=lambda h: h[0])
 hole = dict(zip(["TELEM 3", "GPS & SAFETY", "GPS 2"], upper)) | dict(zip(["CAN 1", "CAN 2", "TELEM 1", "TELEM 2"], lower))
 names = ["M%d" % i for i in range(1, 9)] + ["A%d" % i for i in range(1, 9)]
-R = (0, 1400, 20, 2690)
+R = fit_region(IMG["top"])   # 2026-12-07: 고정 숫자(옛 렌더 크기)로 자르다 앞면이 잘림 → 면마다 제품 테두리 + 40 px
 T = lambda nm, side, **kw: item(nm, pbox("top", hole.get(nm) or pc.get(nm) or {"POWER 1": pw1, "POWER 2": pw2}[nm]), side, R, **kw)
 section(sh, "Top view — rear (PWM header) at the top", "top", R, [
     item("PWM", pbox("top", [-20.6, 20.6, 20.9, 28.5, 10.4, 10.4]), "T", R, name="PWM OUT — 3 × 16 header",
@@ -114,15 +114,16 @@ LB = sorted(G["left_bodies"], key=lambda o: o["bb"][2])
 RB = sorted(G["right_bodies"], key=lambda o: o["bb"][2])
 FB = sorted(G["front_bodies"], key=lambda o: o["bb"][0])
 usb = [h for h in G["left_face"]["holes"] if (h[3] - h[2]) > 8.0][0]
-R = (20, 2680, 15, 885)
+R = fit_region(IMG["left"])
 section(sh, "Left side — the front of the board is to the right", "left", R, [
     item("AD & IO", pbox("left", LB[0]["bb"]), "B", R), item("ETHERNET", pbox("left", LB[1]["bb"]), "B", R),
     item("USB-C", pbox("left", [G["left_face"]["x"], G["left_face"]["x"], usb[2], usb[3], usb[4], usb[5]]), "T", R,
          sub="SERIAL0 · Type-C · contacts in the pin table", table=("one", "USB 2.0", BLUE), p1=None)])
+R = fit_region(IMG["right"])
 section(sh, "Right side — the rear (PWM header) is to the right", "right", R, [
     item(nm, pbox("right", o["bb"]), side, R)
     for nm, o, side in zip(["UART 4", "SPI 6", "DSM / SBUS RC", "PPM IN", "SBUS OUT"], RB, ["B", "T", "B", "B", "T"])])
-R = (0, 1400, 0, 900)
+R = fit_region(IMG["front"])
 section(sh, "Front end", "front", R, [
     item(nm, pbox("front", o["bb"]), side, R) for nm, o, side in zip(["FMU DEBUG", "USB", "IO DEBUG"], FB, ["T", "B", "B"])],
     img_w=900)
