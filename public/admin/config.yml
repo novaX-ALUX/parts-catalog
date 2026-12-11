@@ -128,6 +128,20 @@ collections:
     slug: "{{slug}}"
     fields: *base_fields
 
+  - name: battery
+    label: Batteries
+    folder: src/content/battery
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: Name, name: name, widget: string }
+      - { label: Tagline, name: tagline, widget: string, required: false }
+      - { label: Image, name: image, widget: image, required: false, multiple: false }
+      - { label: Order, name: order, widget: number, default: 999, value_type: int }
+      - { label: Hidden, name: hidden, widget: boolean, default: false, required: false }
+      - { label: Coming Soon, name: comingSoon, widget: boolean, default: false, required: false }
+      - <<: *spec_field
+
   - name: camera
     label: Cameras & Gimbals
     folder: src/content/camera

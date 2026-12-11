@@ -194,16 +194,22 @@ const tools = defineCollection({
   })
 });
 
-export const collections = { fc, esc, gnss, camera, motor, pmu, rc, tools };
+const battery = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/battery' }),
+  schema: baseSchema
+});
+
+export const collections = { fc, esc, gnss, camera, motor, pmu, battery, rc, tools };
 
 export const CATEGORY_LABEL: Record<string, string> = {
   fc: 'Flight Controllers',
   gnss: 'GNSS',
   esc: 'ESC',
   pmu: 'PMU',
+  battery: 'Batteries',
   motor: 'Motors',
   camera: 'Cameras & Gimbals',
   rc: 'Radio Controllers'
 };
 
-export const CATEGORY_ORDER = ['fc', 'gnss', 'esc', 'pmu', 'motor', 'camera', 'rc'] as const;
+export const CATEGORY_ORDER = ['fc', 'gnss', 'esc', 'pmu', 'battery', 'motor', 'camera', 'rc'] as const;

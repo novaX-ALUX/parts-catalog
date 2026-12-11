@@ -1,0 +1,38 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import SpecTable from '../../components/SpecTable.astro';
+import { CATEGORY_LABEL } from '../../content.config';
+
+export async function getStaticPaths() {
+  const items = (await getCollection('battery')).filter((item) => !item.data.hidden);
+  return items.map((item) => ({ params: { slug: item.id }, props: { item } }));
+}
+
+const { item } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const d = item.data;
+---
+<Layout title={`${d.name} — novaX Catalog`} activeCategory="battery">
+  <section class="detail-hero">
+    <div class="container">
+      <div class="crumbs"><a href={`${base}/#battery`}>{CATEGORY_LABEL.battery}</a></div>
+      <div class="meta">Battery{d.image && ' · Design rendering'}</div>
+      <h1>{d.name}{d.comingSoon && <span class="soon">Coming Soon</span>}</h1>
+      {d.tagline && <div class="tag">{d.tagline}</div>}
+    </div>
+  </section>
+
+  <section class="detail-body">
+    <div class="container">
+      <div class="row">
+        {d.image && (
+          <div class="imgwrap"><img src={`${base}${d.image}`} alt={`${d.name} design rendering`} /></div>
+        )}
+        <div class="right-col">
+          <SpecTable specs={d.specs} />
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
