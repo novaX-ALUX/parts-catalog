@@ -312,6 +312,42 @@ pinTable:
       - { pin: 9, signal: nRST, function: "IOMCU reset" }
       - { pin: 10, signal: GND, function: "Ground" }
 firmware:
+  - kind: "ArduPilot Copter 4.7.3 (.apj package)"
+    file: /firmware/fc/af-h7e/AF-H7E-v2.0.0-Copter.apj
+    version: "2.0.0"
+    date: "2026-12-15"
+    size: "1.7 MB"
+    sha256: "3a4c73b3ae38df2f8112c9707c49e4ef0c01f7485f97165c07879b153d6afc7e"
+    notes: "ArduPilot Copter app on ArduPilot 4.7.3. Parameter names changed in ArduPilot 4.7: do not load a parameter file saved from v1.3.0 or earlier as-is. Copter and Plane share the same board_id (6202) - select by file name. Upload via the USB-C bootloader (Mission Planner) or the catalog Web Updater -> Firmware Update. Buttonless software DFU is also supported (see the update guide). v1.3.0 (ArduPilot 4.6.3) stays listed for rollback."
+    method: ardupilot
+    webPath: /firmware/fc/af-h7e/AF-H7E-v2.0.0-Copter.apj
+  - kind: "ArduPilot Copter 4.7.3 - Bootloader + App (merged HEX / DFU / SWD)"
+    file: /firmware/fc/af-h7e/AF-H7E-v2.0.0-Copter_with_bl.hex
+    version: "2.0.0"
+    date: "2026-12-15"
+    size: "5.5 MB"
+    sha256: "6d9b9b7e60e8a98d0f46e5bb80a56d4b5f28a35e50687b7d59d007915c48a83c"
+    notes: "Copter bootloader + application combined image based at 0x08000000, ArduPilot 4.7.3 app with the same bootloader as v1.3.0. Flash a running board via the catalog Web Updater -> DFU Recovery (click Enter DFU, buttonless — the AF-H7E has no BOOT0 button); the v0.2.9 bootloader self-heals so the app auto-boots after the flash with no power cycle. A blank / non-booting board is flashed via SWD/ST-Link. Copter and Plane share board_id 6202 - select by file name."
+    method: dfu
+    webPath: /firmware/fc/af-h7e/AF-H7E-v2.0.0-Copter_with_bl.hex
+  - kind: "ArduPilot Plane 4.7.3 (.apj package)"
+    file: /firmware/fc/af-h7e/AF-H7E-v2.0.0-Plane.apj
+    version: "2.0.0"
+    date: "2026-12-15"
+    size: "1.7 MB"
+    sha256: "57d0485e16117844f0092578283f468313dfc8462d1dbff054db56399f6b348e"
+    notes: "ArduPilot Plane app on ArduPilot 4.7.3. Parameter names changed in ArduPilot 4.7: do not load a parameter file saved from v1.3.0 or earlier as-is. Copter and Plane share the same board_id (6202) - select by file name. Upload via the USB-C bootloader (Mission Planner) or the catalog Web Updater -> Firmware Update. Buttonless software DFU is also supported (see the update guide). v1.3.0 (ArduPilot 4.6.3) stays listed for rollback."
+    method: ardupilot
+    webPath: /firmware/fc/af-h7e/AF-H7E-v2.0.0-Plane.apj
+  - kind: "ArduPilot Plane 4.7.3 - Bootloader + App (merged HEX / DFU / SWD)"
+    file: /firmware/fc/af-h7e/AF-H7E-v2.0.0-Plane_with_bl.hex
+    version: "2.0.0"
+    date: "2026-12-15"
+    size: "5.5 MB"
+    sha256: "532eb933c99c7190129fef661779c5856e22d357633429914b741879eec05247"
+    notes: "Plane bootloader + application combined image based at 0x08000000, ArduPilot 4.7.3 app with the same bootloader as v1.3.0. Flash a running board via the catalog Web Updater -> DFU Recovery (click Enter DFU, buttonless — the AF-H7E has no BOOT0 button); the v0.2.9 bootloader self-heals so the app auto-boots after the flash with no power cycle. A blank / non-booting board is flashed via SWD/ST-Link. Copter and Plane share board_id 6202 - select by file name."
+    method: dfu
+    webPath: /firmware/fc/af-h7e/AF-H7E-v2.0.0-Plane_with_bl.hex
   - kind: "ArduPilot Copter (.apj package)"
     file: /firmware/fc/af-h7e/AF-H7E-v1.3.0-Copter.apj
     version: "1.3.0"
@@ -348,6 +384,6 @@ firmware:
     notes: "Plane bootloader + application combined image based at 0x08000000. Flash a running board via the catalog Web Updater -> DFU Recovery (click Enter DFU, buttonless — the AF-H7E has no BOOT0 button); the v0.2.9 bootloader self-heals so the app auto-boots after the flash with no power cycle. A blank / non-booting board is flashed via SWD/ST-Link. Copter and Plane share board_id 6202 - select by file name."
     method: dfu
     webPath: /firmware/fc/af-h7e/AF-H7E-v1.3.0-Plane_with_bl.hex
-firmwareNotes: 'Update over USB-C, no jumper: open the catalog Web Updater, stay on Firmware Update, click Connect, pick the Copter or Plane .apj, then Update firmware. To reflash a running board over USB DFU, use DFU Recovery, click Enter DFU (buttonless software DFU — the AF-H7E has no BOOT0 button), then flash the matching _with_bl.hex; the v0.2.9 bootloader self-heals so the app auto-boots after the flash with no power cycle. A truly blank or non-booting board (Enter DFU cannot run) is recovered via SWD/ST-Link. On Windows the DFU device needs a one-time WinUSB driver (Zadig). All published images are in the download list above'
+firmwareNotes: 'Update over USB-C, no jumper: open the catalog Web Updater, stay on Firmware Update, click Connect, pick the Copter or Plane .apj, then Update firmware. To reflash a running board over USB DFU, use DFU Recovery, click Enter DFU (buttonless software DFU — the AF-H7E has no BOOT0 button), then flash the matching _with_bl.hex; the v0.2.9 bootloader self-heals so the app auto-boots after the flash with no power cycle. A truly blank or non-booting board (Enter DFU cannot run) is recovered via SWD/ST-Link. On Windows the DFU device needs a one-time WinUSB driver (Zadig). v2.0.0 is built on ArduPilot 4.7.3 and v1.3.0 on ArduPilot 4.6.3; 4.7 renamed parameters, so a parameter file saved from v1.3.0 is not loaded as-is. All published images are in the download list above'
 configNotes: ''
 ---

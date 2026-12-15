@@ -17,7 +17,7 @@ specs:
   - key: Rejected Firmware
     value: Unsigned, modified (even a single byte) or signed with another key — the upload tool reports the failure and the board stays in the bootloader; uploading the genuine firmware again restores it
   - key: Supported F/W
-    value: novaX ArduPilot Plane (VTOL / QuadPlane)
+    value: novaX ArduPilot Plane (VTOL / QuadPlane) — v2.0.0 on ArduPilot 4.7.3, v1.0.2 on ArduPilot 4.6.3
   - key: Board ID
     value: 6202 (same as AF-H7E)
   - key: USB
@@ -26,6 +26,24 @@ specs:
     value: DFU entry from the flight firmware, firmware from the SD card
 description: AF-H7E CR (Coastal Reconnaissance) is the secure-boot firmware for the AF-H7E flight controller. The hardware is the AF-H7E unchanged; its bootloader is replaced by a secure bootloader that holds only the novaX public key and verifies the signature of the flight firmware every time the board powers up and every time firmware is uploaded, so only firmware signed by novaX runs. An unsigned image, an image with even one byte changed, or an image signed with any other key is refused — the upload tool reports the failure and the board stays in the bootloader until the genuine signed firmware is uploaded again. USB works as on the AF-H7E; entering DFU from the flight firmware and loading firmware from the SD card are disabled, so the signed upload is the only way in. Pinout, connectors and specifications are those of the AF-H7E.
 firmware:
+  - kind: "ArduPilot Plane 4.7.3 (.apj package, signed)"
+    file: /firmware/fc/af-h7e-cr/AF-H7E_CR-v2.0.0-Plane.apj
+    version: "2.0.0"
+    date: "2026-12-15"
+    size: "1.7 MB"
+    sha256: "9d950c8736a053f5d7de5e54254de6616c3da0265ff31da073aa83520d001f3b"
+    notes: "Signed ArduPilot Plane (VTOL) app on ArduPilot 4.7.3 for a board that already runs the AF-H7E CR secure bootloader. Keeps every CR fix of v1.0.2: CVE-2026-38971 (SERIAL_CONTROL write length, upstream PR #32587) and the FatFs CVE-2026-6682/6683/6686/6688 (exFAT off). Parameter names changed in ArduPilot 4.7: do not load a parameter file saved from v1.0.2 as-is. Upload over USB with Mission Planner or the catalog Web Updater -> Firmware Update, like the AF-H7E. Any unsigned or modified image is refused with a failure message. v1.0.2 (ArduPilot 4.6.3) stays listed for rollback."
+    method: ardupilot
+    webPath: /firmware/fc/af-h7e-cr/AF-H7E_CR-v2.0.0-Plane.apj
+  - kind: "ArduPilot Plane 4.7.3 - Secure Bootloader + App (merged HEX / DFU / SWD)"
+    file: /firmware/fc/af-h7e-cr/AF-H7E_CR-v2.0.0-Plane_with_bl.hex
+    version: "2.0.0"
+    date: "2026-12-15"
+    size: "5.6 MB"
+    sha256: "4999926564a66c5125adea724d1e002e3e5312499b500ab502fe2d5e4f7c9ad5"
+    notes: "Turns a standard AF-H7E into an AF-H7E CR once: the unchanged v1.0.2 secure bootloader + the signed v2.0.0 app (ArduPilot 4.7.3) based at 0x08000000. While the board still runs the standard AF-H7E firmware, use the catalog Web Updater -> DFU Recovery, click Enter DFU, then flash this file. Unplug and re-plug USB afterwards; if the board comes back as the STM32 DFU device instead of AF-H7E-CR, restore the boot address with STM32CubeProgrammer (STM32_Programmer_CLI -c port=USB1 -ob BOOT_CM7_ADD0=0x0800) and re-plug. Once converted, DFU is refused, so later updates use the signed .apj. A blank board is flashed via SWD/ST-Link."
+    method: dfu
+    webPath: /firmware/fc/af-h7e-cr/AF-H7E_CR-v2.0.0-Plane_with_bl.hex
   - kind: "ArduPilot Plane (.apj package, signed)"
     file: /firmware/fc/af-h7e-cr/AF-H7E_CR-v1.0.2-Plane.apj
     version: "1.0.2"
