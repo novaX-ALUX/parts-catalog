@@ -31,7 +31,9 @@ specs:
   - { key: Operating Temp, value: "-20 ~ +85 ℃" }
   - { key: Supported F/W, value: "novaX ArduPilot (Copter and Plane releases)" }
 description: |
-  AF-F7 mini uses an STM32F765 with ICM-20689, ICM-20602 and BMI055 IMUs, an IST8310 compass and an MS5611 barometer. Its novaX ArduPilot definition configures all three IMUs, eight FMU PWM outputs and three auxiliary PWM outputs, six hardware serial interfaces, four I2C buses including internal sensors, and two CAN buses. There is no IOMCU. Published firmware here is novaX ArduPilot Copter and Plane; PX4 compatibility is not verified by this catalog.
+  The AF-F7 mini combines three motion sensors, an IST8310 compass and an MS5611 barometer. ArduPilot provides eight main outputs and three auxiliary outputs on the STM32F765 without a separate I/O processor.
+
+  The catalog provides novaX ArduPilot Copter and Plane firmware. PX4 compatibility is unverified.
 firmware:
   - kind: "ArduPilot Copter (.apj package)"
     file: /firmware/fc/af-f7-mini/AF-F7_mini-v1.3.0-Copter.apj

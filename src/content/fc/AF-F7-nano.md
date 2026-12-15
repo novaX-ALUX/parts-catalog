@@ -1,12 +1,12 @@
 ---
 name: AF-F7 nano
-tagline: F722 Flight Controller · 3–8S LiPo · BMI270 · 16 MB Blackbox · 6 UARTs · 10 V 2 A + 5 V 3 A
+tagline: "F722 flight controller · 3–8S LiPo · 6 UARTs"
 image: /images/products/fc_AF-F7-nano.png
 order: 31
 comingSoon: true
 specs:
   - { key: MCU, value: "STM32F722RET6, 216 MHz (256 KB RAM, 512 KB Flash)" }
-  - { key: IMU, value: "BMI270 (Bosch)" }
+  - { key: IMU, value: "Bosch BMI270 · 16-bit accelerometer and gyroscope" }
   - { key: Barometer, value: "BMP390 (Bosch)" }
   - { key: OSD, value: "AT7456E analog OSD — camera in, VTX out" }
   - { key: Blackbox, value: "16 MB flash" }
@@ -22,7 +22,7 @@ specs:
   - { key: Weight, value: "8 g (design target)" }
   - { key: Validation Status, value: "Design stage — schematic and component placement checked (2026-11-24). Routing and samples come next; the Betaflight build for this board is in the Firmware tab." }
 description: |
-  AF-F7 nano is a 30.5 × 30.5 mm F722 flight controller for 3–8S builds. It carries a BMI270 IMU, a BMP390 barometer, an analog OSD and 16 MB of blackbox flash, and gives six UARTs for the receiver, GPS, analog and HD video transmitters and ESC telemetry. Two regulators supply 10 V at 2 A for the video transmitter and 5 V at 3 A for the camera, receiver and GPS. Every port is a JST-SH plug with a solder pad beside it, and the A of the ALUX logo on the top points to the front of the board.
+  The AF-F7 nano is designed for 3–8S builds with a 30.5 mm mounting pattern. It combines motion sensing, a barometer and 16 MB of onboard flight logging. The A in the ALUX logo marks the front of the board.
 pinoutImages:
   - /images/products/fc_AF-F7-nano_pinout.png
 pinoutNotes: |

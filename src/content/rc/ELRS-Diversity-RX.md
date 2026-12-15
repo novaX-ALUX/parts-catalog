@@ -1,6 +1,6 @@
 ---
 name: ELRS 2.4G Diversity Receiver
-tagline: ExpressLRS 2.4 GHz · True Diversity (2× SX1280) · PA/LNA on Both Antennas · ESP32-S3 Wi-Fi
+tagline: "2.4 GHz ExpressLRS receiver · Dual radios · CRSF"
 image: /images/products/rc_ELRS-Diversity-RX.png
 gallery:
   - { src: /images/products/rc_ELRS-Diversity-RX_iso.png, caption: Isometric }
@@ -14,7 +14,7 @@ order: 2
 comingSoon: true
 specs:
   - { key: MCU, value: "ESP32-S3FN8, dual-core 240 MHz, 8 MB flash in package" }
-  - { key: RF Chips, value: "2× Semtech SX1280 — one complete receiver per antenna" }
+  - { key: RF Chips, value: "2× Semtech SX1280 2.4 GHz transceivers · one per antenna" }
   - { key: RF Front End, value: "2× AT2401C 2.4 GHz PA/LNA" }
   - { key: Frequency, value: "2.400–2.480 GHz ISM" }
   - { key: Firmware, value: "ExpressLRS (ESP32-S3 2.4 GHz receiver target)" }
@@ -33,6 +33,6 @@ features:
   - { title: "ESP32-S3 with Wi-Fi updates", text: "Update ExpressLRS and change settings over Wi-Fi from a phone or laptop, or through the flight controller.", image: /images/products/rc_ELRS-Diversity-RX.png }
   - { title: "Antennas at one end, pads at the other", text: "Both antenna connectors sit on one short edge and the 5V, RX, TX and GND pads on the other, so the slim board slips into heat-shrink. CRSF to any flight controller UART.", image: /images/products/rc_ELRS-Diversity-RX_bottom.png }
 description: |
-  A 2.4 GHz ExpressLRS receiver with true diversity: two SX1280 radios, each with its own AT2401C PA/LNA and IPEX antenna connector, run by an ESP32-S3 that also gives Wi-Fi updates. It connects to the flight controller over CRSF with four solder pads and is made to pair with the AT-14 radio.
+  Each antenna has its own SX1280 receiver and RF front end. The module pairs with the AT-14, sends control data over CRSF and supports Wi-Fi updates.
 firmwareNotes: 'Firmware downloads will be posted here when the receiver is released.'
 ---

@@ -36,7 +36,9 @@ specs:
   - { key: Operating Temp, value: "-20 ~ +70 ℃" }
   - { key: Supported F/W, value: "novaX ArduPilot (released); Betaflight board configuration available" }
 description: |
-  AF-F4 nano is a compact STM32F405 flight controller with an ICM-42688-P IMU. The novaX hardware definition configures the onboard barometer, eight motor/servo PWM outputs, one LED output and six hardware UARTs plus USB. Use the matching AF-F4_nano ArduPilot release. Betaflight board configuration is available in the FC repository; a verified PX4 release is not provided here.
+  The AF-F4 nano combines an STM32F405 processor, an ICM-42688-P motion sensor and a DPS368 barometer. Its ArduPilot configuration provides eight motor or servo outputs, a dedicated LED output and six hardware UARTs.
+
+  Use the matching AF-F4_nano ArduPilot release. A Betaflight board configuration is available. PX4 compatibility is unverified.
 firmware:
   - kind: "ArduPilot (.apj package)"
     file: /firmware/fc/af-f4-nano/AF-F4_nano-v1.2.3.apj

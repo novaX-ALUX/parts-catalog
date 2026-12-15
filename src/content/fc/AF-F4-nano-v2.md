@@ -36,7 +36,11 @@ specs:
   - { key: Weight, value: "9.3 g" }
   - { key: Supported F/W, value: "ArduPilot" }
 description: |
-  AF-F4 nano v2 is a compact F4-class flight controller built around the STM32F405, with an ICM-42688-P IMU and a DPS368 barometer onboard. GNSS and compass are external: the 6-pin GPS port carries USART1 and I2C1 for a GPS module with a u-blox M10 receiver and a Bosch BMM350 compass (such as AP-M10). Without an external positioning or heading source those measurements are unavailable. The current novaX ArduPilot definition enables five PWM outputs, three hardware UARTs plus USB, and microSD logging. Board ID 6204 allows compatible APJ uploaders to check the target; raw DFU and SWD flashing do not provide that protection. Use only the matching AF-F4_nano_v2 image.
+  The AF-F4 nano v2 uses an STM32F405 processor and records flight data to a microSD card. GNSS and compass are external and connect through the six-pin GPS port.
+
+  The GPS port carries USART1 and I2C1 for modules such as the AP-M10 with a u-blox M10 receiver and Bosch BMM350 compass. Position and compass readings require external sensors.
+
+  Use the AF-F4_nano_v2 image. Compatible APJ uploaders can check board ID 6204. Direct programming methods such as raw DFU and SWD flashing do not provide that protection.
 pinoutImages:
   - /images/products/fc_F4_nano_v2_pinout.png
 firmware:

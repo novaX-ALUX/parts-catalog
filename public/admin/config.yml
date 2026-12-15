@@ -26,7 +26,7 @@ _base_fields: &base_fields
   - { label: Hidden, name: hidden, widget: boolean, default: false, required: false, hint: "공개 카탈로그 카드·제품 페이지에서 제외 (업데이트 탭 펌웨어 목록은 유지)" }
   - { label: Coming Soon, name: comingSoon, widget: boolean, default: false, required: false, hint: "출시 예정 — 카드와 제품 페이지에 Coming Soon 표시" }
   - <<: *spec_field
-  - { label: Description, name: description, widget: text, required: false, hint: "Description 탭에 표시되는 긴 설명" }
+  - &description_field { label: Description, name: description, widget: text, required: false, hint: "첫 문단은 사진 옆에 표시합니다. 빈 줄 뒤의 상세 설명은 사양표 아래에 표시합니다." }
   - { label: Pinout Image, name: pinoutImage, widget: image, required: false, hint: "Pinout 탭 이미지 (한 장). 여러 장이면 아래 Pinout Images 사용" }
   - { label: Pinout Images, name: pinoutImages, widget: list, required: false, field: { label: Image, name: image, widget: image }, hint: "Pinout 탭 이미지 여러 장 — 위에서부터 표시 순서. 설정 시 위의 단일 Pinout Image보다 우선" }
   - { label: Pinout Notes, name: pinoutNotes, widget: text, required: false, hint: "Pinout 탭 본문" }
@@ -140,6 +140,7 @@ collections:
       - { label: Order, name: order, widget: number, default: 999, value_type: int }
       - { label: Hidden, name: hidden, widget: boolean, default: false, required: false }
       - { label: Coming Soon, name: comingSoon, widget: boolean, default: false, required: false }
+      - *description_field
       - <<: *spec_field
 
   - name: camera
@@ -168,7 +169,7 @@ collections:
       - { label: Picture Key, name: pictureKey, widget: string, required: false }
       - { label: Order, name: order, widget: number, default: 999, value_type: int }
       - <<: *spec_field
-      - { label: Description, name: description, widget: text, required: false, hint: "제품 설명 (사양표 위에 표시)" }
+      - *description_field
       - { label: Drawing, name: datasheet, widget: image, required: false, hint: "Drawing 탭에 표시되는 도면 PNG" }
       - { label: Gallery, name: gallery, widget: list, required: false, field: { label: Image, name: image, widget: image } }
       - { label: Test Conditions, name: testConditions, widget: string, required: false }

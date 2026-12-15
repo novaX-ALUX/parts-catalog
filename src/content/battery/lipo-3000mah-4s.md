@@ -11,4 +11,6 @@ specs:
   - { key: Nominal Energy, value: 44.4 Wh }
   - { key: Discharge Rating, value: 70C (max. 140C) }
   - { key: Weight, value: 280 ± 10 g }
+description: |
+  This 4S LiPo pack stores a nominal 44.4 Wh at 14.8 V. The listed pack weight is 280 ± 10 g.
 ---

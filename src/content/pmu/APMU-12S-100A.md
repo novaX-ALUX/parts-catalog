@@ -1,7 +1,7 @@
 ---
 name: APMU-12S 100A
 ndaa: true
-tagline: 12S Power Distribution & Monitoring Board — 6 Battery Outputs, 12 V · 5–10 V · 5 V Rails
+tagline: "12S power distribution · Six battery outputs · Digital and analog monitoring"
 image: /images/products/pmu_APMU-12S-100A.png
 model3d: /models/pmu/APMU-12S-100A.glb
 order: 10
@@ -14,12 +14,16 @@ specs:
   - { key: 5–10 V Output, value: "4.9–9.9 V set by trimmer · 5 A converter fed from the 12 V bus · XT30" }
   - { key: FC Power Ports, value: "5.0 V · up to 2 A per port · 2× JST-GH 6P (I2C · analog), Pixhawk pin order" }
   - { key: Current Shunt, value: "0.3 mΩ Vishay WSL5931 (5 W), high side, shared by both ports" }
-  - { key: Digital Monitor, value: "TI INA228 20-bit, I2C address 0x40 — ArduPilot BATT_MONITOR 21" }
+  - { key: Digital Monitor, value: "TI INA228 · 20-bit current and voltage monitor · I2C 0x40 · ArduPilot BATT_MONITOR 21" }
   - { key: Analog Monitor, value: "Voltage ×21 · current 18 mV/A (55.56 A/V) — ArduPilot BATT_MONITOR 4" }
-  - { key: PCB, value: "V2 · 95.3 × 60.6 mm · 4 layers · 1.6 mm · 3 oz copper or heavier · 4× Ø3.5 mm holes" }
+  - { key: PCB, value: "V2 · 4 layers · 1.6 mm · 3 oz copper or heavier · 4× Ø3.5 mm holes" }
   - { key: Validation Status, value: "V2 design — not yet built or tested; weight and temperature limits to be measured" }
+  - { key: Size, value: "95.3 × 60.6 mm (V2 PCB)" }
+  - { key: Release Scope, value: "V2 design rendering. Current rating, weight and temperature limits await testing." }
 description: |
-  APMU-12S 100A takes a 12S battery on an XT90 connector and distributes it to six unswitched battery outputs (five XT60, one XT30). A regulated 12 V bus (ADI LT8645S, 8 A) feeds a 12 V output and, from that bus, an adjustable 5–10 V output and the 5 V supply for the flight controller's two power ports. Battery current is measured on a 0.3 mΩ high-side shunt twice: digitally by a TI INA228 on the I2C power port and as analog voltage and current signals on the analog power port, so either ArduPilot battery-monitor type can be used. Because the 5–10 V and 5 V converters draw from the 12 V bus, the 12 V, 5–10 V and 5 V output currents listed above are not available at the same time. Coming soon: 100 A continuous is the target of the release version, which replaces the input stage of the current V2 design; current rating, weight and temperature limits are not yet measured. Images are renders of the V2 CAD design, not photos of a built board.
+  The APMU-12S 100A distributes battery power to six unswitched outputs and supplies two flight controller ports. The 100 A figure is a design target. The V2 board has no measured current rating.
+
+  The adjustable output and both flight controller ports draw from the 12 V bus. The 12 V, adjustable and 5 V outputs cannot all deliver their listed currents at the same time. The release design uses a different input stage.
 pinoutImages:
   - /images/products/pmu_APMU-12S-100A_pinout.png
 pinoutNotes: |

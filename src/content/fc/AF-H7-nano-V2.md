@@ -1,7 +1,7 @@
 ---
 name: AF-H7 nano V2
 ndaa: true
-tagline: H7 Flight Controller · 2–8S LiPo · 10-pin ESC Port with Current and Telemetry · 5 V 1.5 A · 12 V 1.2 A
+tagline: "H743 flight controller · Dual IMUs · 2–8S LiPo"
 image: /images/products/fc_AF-H7-nano-V2.png
 order: 21
 manuals:
@@ -30,8 +30,11 @@ specs:
   - { key: Mount Hole, value: "30.5 × 30.5 mm / Ø4 mm" }
   - { key: Core Chips, value: "MCU ST · IMU TDK · barometer Infineon · regulators MPS (USA) · LDOs and CAN TI · capacitors Samsung / Murata · resistors Yageo · 27 MHz crystal TXC — non-Chinese makers; the analog OSD chip (no non-Chinese part is made), the two 100 V input capacitors, the 12 V coil, the OR diodes, a few connectors, the LEDs, the boot button and the SD / USB-C sockets are the exceptions until the next board revision" }
   - { key: Validation Status, value: "Development and validation complete (2026-11-24) — schematic, placement and routing (2026-11-04) checked pin for pin" }
+  - { key: Firmware, value: "No V2 firmware release is available yet." }
 description: |
-  AF-H7 nano V2 is the next revision of AF-H7 nano. It keeps the STM32H743 core, the two ICM-42688-P IMUs and the 30.5 mm mounting, and replaces the ESC wiring with one 10-pin connector: battery, four motor signals, ESC current and ESC telemetry on a straight 1:1 cable, the same pin numbers as the novaX AE-8S-60A 4-in-1 V2 ESC. Both regulators are now rated 60 V for 8S and give 5 V 1.5 A and 12 V 1.2 A. The GPS, receiver and CAN ports also run from USB alone (unplug those devices, or use a USB-C supply of 1.5 A or more), so the aircraft can be set up on the bench without a battery, and the CAN port uses a 3.3 V CAN FD transceiver for the same reason. Every port follows the common pin order (Betaflight connector standard, Pixhawk CAN).
+  The AF-H7 nano V2 connects to the AE-8S 60A 4IN1 V2 with one 10-pin cable for power, four motor signals, current and telemetry. It retains the 30.5 mm mounting pattern and two motion sensors.
+
+  The GPS, receiver and CAN ports also run from USB. Unplug these devices or use a USB-C supply rated for at least 1.5 A.
 pinoutImages:
   - /images/products/fc_AF-H7-nano-V2_pinout.png
 pinoutNotes: |

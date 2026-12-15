@@ -11,7 +11,7 @@ manuals:
   - { label: English, file: /manuals/esc_AE-6S-60A-BC_manual_en.pdf }
 specs:
   - { key: MCU, value: "AT32F415KBU7 (128 KB Flash)" }
-  - { key: Mounting Hole, value: "45 × 52 mm / Φ 4 mm" }
+  - { key: Mounting Hole, value: "Spacing unconfirmed · 4 × Ø4 mm at 30.5 × 30.5 mm in AT32 CAD, 45 × 52 mm in the manual" }
   - { key: Weight, value: "18.5 g" }
   - { key: Voltage Range, value: "4 – 6S LiPo (16.8 – 25.2 V)" }
   - { key: Constant Current, value: "60 A" }
@@ -23,8 +23,9 @@ specs:
   - { key: PWM Frequency, value: "24 / 48 / 96 kHz" }
   - { key: Supported Protocols, value: "DShot150 / 300 / 600, MultiShot, OneShot" }
   - { key: Firmware, value: "AM32, novaX ef 1.0" }
+  - { key: Size, value: "52.05 × 54.1 mm (AT32 PCB outline, CAD)" }
 description: |
-  AE-6S 60A BC is a 32-bit ESC rated for 6S LiPo and 60 A continuous current. The "BC" suffix stands for Battery Connector — this variant ships with a battery connector fitted for a solderless battery hookup. Supports DShot150 / 300 / 600, MultiShot and OneShot protocols with BDShot telemetry. Compatible with AM32 and novaX ef 1.0 firmware. Designed for X-Blade 10/15 class platforms.
+  The AE-6S 60A BC includes a fitted battery connector for a solderless battery connection. This 32-bit controller supports 4–6S packs and bidirectional DShot on X-Blade 10/15 platforms.
 firmware:
   - kind: "Bootloader (AT32F415 · SWD)"
     file: /firmware/esc/am32/novaX_12S_F415_2.29_Bootloader_PB4_32K_V16.hex

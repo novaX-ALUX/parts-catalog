@@ -17,17 +17,11 @@ specs:
   - { key: Telemetry, value: "DroneCAN ESC status + flight recorder (on-board flash)" }
   - { key: Protection, value: "CMPSS hardware overcurrent, trip-zone safe-off, stall supervision" }
   - { key: Firmware, value: "novaX FOC (TI) v1.0.46" }
+  - { key: Size, value: "50.12 × 39 mm (esc6288 Rev A PCB outline, CAD)" }
 description: |
-  AE-6S 60A FOC TI is a field-oriented-control ESC built on the TI C2000 real-time MCU
-  (TMS320F280049C). It runs sensorless FOC (InstaSPIN-FAST) with a 20 kHz current loop,
-  speaks DroneCAN for throttle and telemetry, and uses an MT6701 magnetic encoder for
-  precision prop parking. Hardware overcurrent protection is handled by the on-chip CMPSS
-  comparators driving the ePWM trip-zone. Firmware v1.0.46 carries the 25 V high-duty
-  stability package verified on the bench (95% staircase completion at 6S full charge).
-  Two firmware files cover every case: the BootApp .hex (bootloader + application, both
-  flash banks in one file) is flashed once over SWD/JTAG with UniFlash; after that the
-  application-only .bin is updated in the field over DroneCAN by the resident bootloader —
-  no 4-way passthrough is involved.
+  The AE-6S 60A FOC TI uses a TI C2000 processor for sensorless motor control with a 20 kHz current loop. DroneCAN carries commands and telemetry, and a magnetic encoder lets the controller park the propeller at a chosen angle.
+
+  Firmware v1.0.46 completed the 95% duty staircase bench test at full 6S charge (25 V). Initial programming uses the BootApp .hex with both flash banks via UniFlash over SWD/JTAG. Subsequent updates use the application .bin over DroneCAN.
 firmware:
   - kind: "BootApp (Intel HEX · SWD/JTAG)"
     file: /firmware/esc/ae-6s-60a-foc-ti/novaX_AE-6S-60A-FOC-TI_v1.0.46_BootApp_JTAG.hex

@@ -66,7 +66,10 @@ specs:
     value: novaX ArduPilot (Copter and Plane releases)
   - key: Ethernet
     value: 100 Mbps x 1 Port
-description: AF-H7E is a modular STM32H753 flight controller based on the Pixhawk FMUv6x architecture. The CUAV variant configures BMI088, ICM-42688-P and ICM-20649 IMUs, an RM3100 compass and two ICP-20100 barometers. A heater on the IMU board holds the sensors at 45 °C (BRD_HEAT_TARG), keeping gyro and accelerometer bias steady from a cold start to a hot day; the RM3100 compass reading is corrected for the heater current. Eight FMU outputs and eight IOMCU outputs provide 16 channels. Seven peripheral serial interfaces, a dedicated IOMCU link, four I2C buses including internal sensors, and two CAN buses are configured. Published firmware here is novaX ArduPilot Copter and Plane; PX4 compatibility is not verified by this catalog.
+description: |
+  The AF-H7E is a modular STM32H753 flight controller based on Pixhawk FMUv6x. Its main processor and I/O processor provide eight outputs each. The CUAV variant uses three motion sensors and two barometers.
+
+  The IMU heater targets 45 °C. The compass reading compensates for heater current. The catalog provides novaX ArduPilot Copter and Plane releases. PX4 compatibility is unverified.
 pinoutImage: /images/products/fc_AF-H7E_pinout.png
 pinoutImages:
   - /images/products/fc_AF-H7E_pinout.png

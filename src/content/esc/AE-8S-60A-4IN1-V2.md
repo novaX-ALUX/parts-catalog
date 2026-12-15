@@ -3,7 +3,7 @@ name: AE-8S 60A 4IN1 V2
 ndaa: true
 # 2026-11-30 이사님 "이것도 스킬활용해서 깃노바엑스카탈로그에 업로드하고 이전버전은 삭제해. 핀아웃 제대로 만들고" —
 # 옛 AE-8S 60A(V1 · AT32F415) 페이지 · 그림 · 매뉴얼은 지우고 이 V2 페이지로. 근거 = esc/AE-8S-60A-4IN1-V2 v0.0.13 hardware/final_V2
-tagline: 8S 4-in-1 ESC for X-Blade 10/15 · V2 board · current and telemetry to the FC
+tagline: "Four-channel speed controller · 4–8S LiPo · 60 A per motor"
 image: /images/products/esc_AE-8S-60A-4IN1-V2.png
 gallery:
   - { src: /images/products/esc_AE-8S-60A-4IN1-V2_iso.png, caption: Isometric }
@@ -34,7 +34,9 @@ specs:
   - { key: Supported Protocols, value: "DShot150 / 300 / 600, bidirectional DShot, MultiShot, OneShot, PWM" }
   - { key: Firmware, value: "AM32 2.21 (novaX_AE8S_F051)" }
 description: |
-  AE-8S 60A 4IN1 V2 is the V2 board of the 8S 4-in-1 ESC for X-Blade 10/15: four motors at 60 A each from one 56 × 58 mm stack (power board with the MOSFETs, control board with four STM32F051 and DRV8300 on top). V2 sends the battery current and the telemetry of all four motors to the flight controller over one 10-pin cable and runs AM32 2.21 with the novaX do-mi-sol startup tone.
+  The AE-8S 60A 4IN1 V2 controls four motors from one two-board stack on X-Blade 10/15 platforms. One 10-pin cable carries battery current readings and telemetry from all four channels to the flight controller.
+
+  The control board sits above the power MOSFETs. The novaX AM32 2.21 build plays a three-note startup tone (do–mi–sol).
 pinoutImage: /images/products/esc_AE-8S-60A-4IN1-V2_pinout.png
 pinoutNotes: "Seen from the top, with the FC connector at the front. Motor pads and the battery tab are on both faces of the power board. Motors 1–4 are numbered in Betaflight order: 1 rear right · 2 front right · 3 rear left · 4 front left, spinning 1 CW · 2 CCW · 3 CCW · 4 CW with the factory setting (legend on the board). Solder all four motors the same way round — the phase pads run A → B → C clockwise at every corner — then reverse all four in the ESC settings if every motor spins the wrong way."
 pinTable:

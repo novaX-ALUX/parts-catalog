@@ -1,6 +1,6 @@
 ---
 name: AP-RTK dual
-tagline: Dual-Antenna High-Precision RTK GNSS
+tagline: "Dual-antenna RTK positioning and heading · DroneCAN"
 image: /images/products/gnss_AP-RTK-dual.png
 gallery:
   - { src: /images/products/gnss_AP-RTK-dual_iso.png, caption: Isometric }
@@ -19,7 +19,7 @@ manuals:
   - { label: English, file: /manuals/gnss_AP-RTK-dual_manual_en.pdf }
 specs:
   - { key: MCU, value: "STM32F4, ARM Cortex-M4, 180 MHz" }
-  - { key: Compass, value: "RM3100" }
+  - { key: Compass, value: "PNI RM3100 · 3-axis magnetometer" }
   - { key: Receiver, value: "High-precision GNSS SoC" }
   - { key: Satellite Systems, value: "BDS / GPS / GLONASS / Galileo / QZSS" }
   - { key: Antenna 1 (Master), value: "BDS B1I/B2I/B3I · GPS L1C/A/L2/L5 · GLONASS L1/L2 · Galileo E1/E5a/E5b · QZSS L1/L2/L5" }
@@ -38,7 +38,7 @@ specs:
   - { key: Operating Temp, value: "-20 ~ +85 ℃" }
   - { key: Operating Voltage, value: "4.7 – 5.2 V" }
 description: |
-  AP-RTK dual is a high-precision dual-antenna RTK GNSS receiver built on an STM32F4 processor. Centimeter-level positioning and dual-antenna heading make it ideal for survey-grade autonomous platforms and applications that demand reliable yaw determination independent of magnetic interference.
+  The AP-RTK dual uses two GNSS antennas for RTK positioning and heading. It also includes a separate three-axis magnetometer and supports DroneCAN and NMEA.
 firmware:
   - kind: "AP_Periph (DroneCAN OTA)"
     file: /firmware/gnss/AP-RTK-dual/AP-RTK_dual-v0.1.0.bin

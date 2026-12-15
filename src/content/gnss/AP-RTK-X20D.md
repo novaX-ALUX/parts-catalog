@@ -1,7 +1,7 @@
 ---
 name: AP-RTK X20D
 ndaa: true
-tagline: Dual-Antenna RTK GNSS with u-blox ZED-X20D
+tagline: "Dual-antenna RTK positioning and heading · DroneCAN"
 image: /images/products/gnss_AP-RTK-X20D.png
 order: 22
 manuals:
@@ -11,7 +11,7 @@ specs:
   - { key: Receiver, value: "u-blox ZED-X20D — single module, dual antenna, HDG 2.00" }
   - { key: GNSS Bands, value: "All-band GNSS on both antennas (L1 / L2 / L5 / L6)" }
   - { key: MCU, value: "STM32F412Rx, ARM Cortex-M4, 512 KB flash" }
-  - { key: Compass, value: "PNI RM3100 on I2C3" }
+  - { key: Compass, value: "PNI RM3100 · 3-axis magnetometer on I2C3" }
   - { key: Heading, value: "Receiver ANT1-to-ANT2 baseline (UBX-NAV-DAHEADING v2) sent as RelPosHeading; the autopilot computes heading with GPS1_MB_OFS as for AP-RTK dual (firmware v1.0.6+)" }
   - { key: Update Rate, value: "Firmware requests 5 Hz navigation at 230400 baud; end-to-end CAN rate requires measurement" }
   - { key: Comm. Protocol, value: "DroneCAN — position, ardupilot.gnss.RelPosHeading (v1.0.6+) and separate magnetometer data" }
@@ -20,8 +20,12 @@ specs:
   - { key: Altitude Reference, value: "AMSL on the Korean national geoid KNGeoid24 inside its grid (about 33–39°N, 124–132°E), firmware v1.1.0+ (node parameter GPS_GEOID); the receiver's EGM96 elsewhere" }
   - { key: Firmware, value: "AP_Periph · novaX 1.1.1 · board ID 6205" }
   - { key: Validation Status, value: "Development and validation complete (2026-11-24). Bench checks 2026-09-22: 230400 save, USB and CAN update, heading through the flight controller. v1.1.1 (KNGeoid24, 2026-12-03): all 180,320 official geoid nodes checked in the firmware" }
+  - { key: Size, value: "49.1 × 37.0 × 16.3 mm (V1.1 case, CAD)" }
+  - { key: Images, value: "V1.1 enclosure renders · gallery includes R3 PCB renders" }
+  - { key: Release Scope, value: "Firmware 1.1.1 is for engineering evaluation only. It is not production or flight qualified." }
+  - { key: Operating Voltage, value: "5 V supply via CAN (nominal)" }
 description: |
-  AP-RTK X20D uses one u-blox ZED-X20D all-band receiver and two antennas for RTK positioning and heading. The STM32 forwards the receiver's position and heading plus separate RM3100 compass measurements over DroneCAN to the flight controller; yaw fusion belongs to the flight controller, not the peripheral MCU. Product images are renders of the enclosure design (case V1.1) with engraved port and LED names; the gallery also shows the R3 PCB CAD renders. Firmware 1.1.1 is supplied for engineering evaluation, not as production or flight-qualified firmware.
+  The AP-RTK X20D uses two antennas to determine position and heading, even when stationary. It sends heading and separate compass readings to the flight controller over DroneCAN. The flight controller handles yaw fusion.
 pinoutImage: /images/products/gnss_AP-RTK-X20D_pinout.png
 pinoutNotes: 'Listed from pin 1 (the Pinout image shows each connector as seen and marks pin 1; final R4 board, standard order): ① UART (5V · RX · TX · GND) · ② CAN (5V · CAN_H · CAN_L · GND) · ANT1 · ANT2 (MMCX). PPS/EVENT and DEBUG are on the board only; the case closes them.'
 firmware:

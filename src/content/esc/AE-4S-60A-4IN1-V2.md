@@ -26,8 +26,8 @@ specs:
   - { key: Capacitor, value: "470 µF / 50 V" }
   - { key: PWM Frequency, value: "24 – 48 kHz (Bluejay 96 kHz)" }
   - { key: Supported Protocols, value: "DShot150 / 300 / 600, MultiShot, OneShot" }
-  - { key: Firmware, value: "BLHeli-S, novaX ef 1.0" }
+  - { key: Firmware, value: "BLHeli-S, Bluejay, novaX ef 1.0" }
   - { key: Validation Status, value: "V2 board bench test 2026-11-18 (16 V, 3110 motor, 10-inch prop): 50 A for 10 s with the ESC at 82 °C, 10 A for 3 min holding 63–64 °C" }
 description: |
-  AE-4S 60A 4IN1 V2 is the V2 board of the compact 4S 4-in-1 ESC (four motors on one board), delivering 60 A continuous and 70 A burst per motor on a 44.7 × 42.5 mm board. Supports BLHeli-S / Bluejay and novaX ef 1.0 firmware. Designed for Blade8-class platforms requiring lightweight power delivery.
+  The AE-4S 60A 4IN1 V2 controls four motors from one 44.7 × 42.5 mm board for Blade8-class builds. Each channel is rated for 60 A continuous and 70 A burst on 3–4S packs.
 ---

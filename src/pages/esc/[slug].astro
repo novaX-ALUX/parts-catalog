@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
-import SpecTable from '../../components/SpecTable.astro';
+import ProductOverview from '../../components/ProductOverview.astro';
 import Tabs from '../../components/Tabs.astro';
 import FirmwareTable from '../../components/FirmwareTable.astro';
 import Linkify from '../../components/Linkify.astro';
@@ -9,7 +9,6 @@ import ManualPanel from '../../components/ManualPanel.astro';
 import ConfigPanel from '../../components/ConfigPanel.astro';
 import PinTable from '../../components/PinTable.astro';
 import Gallery from '../../components/Gallery.astro';
-import { CATEGORY_LABEL } from '../../content.config';
 
 export async function getStaticPaths() {
   const items = (await getCollection('esc')).filter((i) => !i.data.hidden);   // 숨긴 제품은 페이지도 만들지 않는다(fc · gnss · pmu · rc 와 같게)
@@ -25,78 +24,52 @@ const pinoutImgs = d.pinoutImages && d.pinoutImages.length > 0
   : (d.pinoutImage ? [d.pinoutImage] : []);
 ---
 <Layout title={`${d.name} — novaX Catalog`} activeCategory="esc">
-  <section class="detail-hero">
-    <div class="container">
-      <div class="crumbs"><a href={`${base}/#esc`}>{CATEGORY_LABEL.esc}</a></div>
-      <div class="meta">Product · Catalog 2026</div>
-      <h1>{d.name}{d.ndaa && <span class="ndaa">NDAA Available</span>}</h1>
-      {d.tagline && <div class="tag">{d.tagline}</div>}
-    </div>
-  </section>
-
-  <section class="detail-body">
-    <div class="container">
-      <div class="row">
-        {d.image && (
-          <div class="imgwrap"><img src={`${base}${d.image}`} alt={d.name} /></div>
-        )}
-        <div class="right-col">
-          {d.description && (
-            <div class="spec-card">
-              <div class="head">Description</div>
-              <div class="prose"><p>{d.description}</p></div>
+  <ProductOverview category="esc" product={d}>
+    <div class="tabs-section">
+      <Tabs tabs={[
+        {id:'pinout', label:'Pinout'},
+        {id:'firmware', label:'Firmware'},
+        ...(hasConfig ? [{id:'config', label:'Configuration'}] : []),
+        {id:'manual', label:'Manual'},
+        {id:'gallery', label:'Gallery'}
+      ]}>
+        <div class="tab-panel active" data-panel="pinout">
+          {pinoutImgs.length > 0 ? (
+            <div class="panel-images">
+              {pinoutImgs.map((src) => (
+                <div class="panel-image"><img src={`${base}${src}`} alt={`${d.name} pinout`} /></div>
+              ))}
             </div>
+          ) : (
+            !d.pinTable && <div class="panel-empty">Pinout coming soon</div>
           )}
-          <SpecTable specs={d.specs} />
+          {d.pinoutNotes && <div class="prose panel-notes"><p><Linkify text={d.pinoutNotes} /></p></div>}
+          <PinTable connectors={d.pinTable} />
         </div>
-      </div>
 
-      <div class="tabs-section">
-        <Tabs tabs={[
-          {id:'pinout', label:'Pinout'},
-          {id:'firmware', label:'Firmware'},
-          ...(hasConfig ? [{id:'config', label:'Configuration'}] : []),
-          {id:'manual', label:'Manual'},
-          {id:'gallery', label:'Gallery'}
-        ]}>
-          <div class="tab-panel active" data-panel="pinout">
-            {pinoutImgs.length > 0 ? (
-              <div class="panel-images">
-                {pinoutImgs.map((src) => (
-                  <div class="panel-image"><img src={`${base}${src}`} alt={`${d.name} pinout`} /></div>
-                ))}
-              </div>
-            ) : (
-              !d.pinTable && <div class="panel-empty">Pinout coming soon</div>
-            )}
-            {d.pinoutNotes && <div class="prose panel-notes"><p><Linkify text={d.pinoutNotes} /></p></div>}
-            <PinTable connectors={d.pinTable} />
-          </div>
-
-          <div class="tab-panel" data-panel="firmware">
-            {d.firmware && d.firmware.length > 0 ? (
-              <FirmwareTable items={d.firmware} productName={d.name} />
-            ) : (
-              !d.firmwareNotes && <div class="panel-empty">Firmware downloads coming soon</div>
-            )}
-            {d.firmwareNotes && <div class="prose panel-notes"><p><Linkify text={d.firmwareNotes} /></p></div>}
-          </div>
-
-          {hasConfig && (
-            <div class="tab-panel" data-panel="config">
-              <ConfigPanel images={d.configImages} params={d.configParams} notes={d.configNotes} name={d.name} />
-            </div>
+        <div class="tab-panel" data-panel="firmware">
+          {d.firmware && d.firmware.length > 0 ? (
+            <FirmwareTable items={d.firmware} productName={d.name} />
+          ) : (
+            !d.firmwareNotes && <div class="panel-empty">Firmware downloads coming soon</div>
           )}
+          {d.firmwareNotes && <div class="prose panel-notes"><p><Linkify text={d.firmwareNotes} /></p></div>}
+        </div>
 
-          <div class="tab-panel" data-panel="manual">
-            <ManualPanel manuals={d.manuals} name={d.name} />
+        {hasConfig && (
+          <div class="tab-panel" data-panel="config">
+            <ConfigPanel images={d.configImages} params={d.configParams} notes={d.configNotes} name={d.name} />
           </div>
+        )}
 
-          <div class="tab-panel" data-panel="gallery">
-            <Gallery gallery={d.gallery} image={d.image} name={d.name} />
-          </div>
-        </Tabs>
-      </div>
+        <div class="tab-panel" data-panel="manual">
+          <ManualPanel manuals={d.manuals} name={d.name} />
+        </div>
+
+        <div class="tab-panel" data-panel="gallery">
+          <Gallery gallery={d.gallery} image={d.image} name={d.name} />
+        </div>
+      </Tabs>
     </div>
-  </section>
+  </ProductOverview>
 </Layout>

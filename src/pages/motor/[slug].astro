@@ -1,16 +1,14 @@
 ---
 import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
-import SpecTable from '../../components/SpecTable.astro';
+import ProductOverview from '../../components/ProductOverview.astro';
 import ThrustChart from '../../components/ThrustChart.astro';
 import Tabs from '../../components/Tabs.astro';
 import Gallery from '../../components/Gallery.astro';
-import { CATEGORY_LABEL } from '../../content.config';
 import { maxThrust } from '../../lib/scale';
-import { displayName } from '../../lib/display-name';
 
 export async function getStaticPaths() {
-  const items = await getCollection('motor');
+  const items = (await getCollection('motor')).filter((item) => !item.data.hidden);
   return items.map((item) => ({ params: { slug: item.id }, props: { item } }));
 }
 const { item } = Astro.props;
@@ -24,106 +22,80 @@ const sharedThrustMax = maxThrust(d.thrust);
 const hasCol = (rows: any[], key: string) => rows.some((r) => r[key] && r[key] !== '—');
 ---
 <Layout title={`${d.name} — novaX Catalog`} activeCategory="motor">
-  <section class="detail-hero">
-    <div class="container">
-      <div class="crumbs"><a href={`${base}/#motor`}>{CATEGORY_LABEL.motor}</a></div>
-      <div class="meta">Motor · Catalog 2026</div>
-      <h1>{displayName('motor', d)}{d.ndaa && <span class="ndaa">NDAA Available</span>}</h1>
-      {d.tagline && <div class="tag">{d.tagline}</div>}
-    </div>
-  </section>
-
-  <section class="detail-body">
-    <div class="container">
-      <div class="row">
-        {d.image && (
-          <div class="imgwrap"><img src={`${base}${d.image}`} alt={d.name} /></div>
-        )}
-        <div class="right-col">
-          {d.description && (
-            <div class="spec-card">
-              <div class="head">Description</div>
-              <div class="prose"><p>{d.description}</p></div>
-            </div>
-          )}
-          <SpecTable specs={d.specs} />
-        </div>
-      </div>
-
-      <div class="tabs-section">
-        <Tabs tabs={[
-          {id:'thrust', label:'Thrust Data'},
-          {id:'drawing', label:'Drawing'},
-          {id:'gallery', label:'Gallery'}
-        ]}>
-          <div class="tab-panel active" data-panel="thrust">
-            {hasThrust ? (
-              <div class="thrust" style="margin-top:0;">
-                <h2>Load Performance Data</h2>
-                {d.testConditions && <div class="testnote">{d.testConditions}</div>}
-                {d.thrust!.map((t: any) => (
-                  <ThrustChart rows={t.rows} propeller={t.propeller} esc={t.esc} yMax={sharedThrustMax} />
-                ))}
-                {d.thrust!.map((t: any) => (
-                  <div class="prop">
-                    <div class="head">Propeller {t.propeller}{t.esc ? ` · ${t.esc}` : ''}</div>
-                    <table>
-                      <thead>
+  <ProductOverview category="motor" product={d}>
+    <div class="tabs-section">
+      <Tabs tabs={[
+        {id:'thrust', label:'Thrust Data'},
+        {id:'drawing', label:'Drawing'},
+        {id:'gallery', label:'Gallery'}
+      ]}>
+        <div class="tab-panel active" data-panel="thrust">
+          {hasThrust ? (
+            <div class="thrust" style="margin-top:0;">
+              <h2>Load Performance Data</h2>
+              {d.testConditions && <div class="testnote">{d.testConditions}</div>}
+              {d.thrust!.map((t: any) => (
+                <ThrustChart rows={t.rows} propeller={t.propeller} esc={t.esc} yMax={sharedThrustMax} />
+              ))}
+              {d.thrust!.map((t: any) => (
+                <div class="prop">
+                  <div class="head">Propeller {t.propeller}{t.esc ? ` · ${t.esc}` : ''}</div>
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Throttle</th>
+                        {hasCol(t.rows, 'rpm') && <th>Speed (rpm)</th>}
+                        <th>Voltage (V)</th>
+                        <th>Thrust (g)</th>
+                        {hasCol(t.rows, 'torque') && <th>Torque (N·m)</th>}
+                        <th>Current (A)</th>
+                        <th>Power (W)</th>
+                        <th>Eff (g/W)</th>
+                        <th>Temp (℃)</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {t.rows.map((r: any) => (
                         <tr>
-                          <th>Throttle</th>
-                          {hasCol(t.rows, 'rpm') && <th>Speed (rpm)</th>}
-                          <th>Voltage (V)</th>
-                          <th>Thrust (g)</th>
-                          {hasCol(t.rows, 'torque') && <th>Torque (N·m)</th>}
-                          <th>Current (A)</th>
-                          <th>Power (W)</th>
-                          <th>Eff (g/W)</th>
-                          <th>Temp (℃)</th>
+                          <td>{r.throttle}</td>
+                          {hasCol(t.rows, 'rpm') && <td>{r.rpm ?? '—'}</td>}
+                          <td>{r.voltage ?? '—'}</td>
+                          <td>{r.thrust ?? '—'}</td>
+                          {hasCol(t.rows, 'torque') && <td>{r.torque ?? '—'}</td>}
+                          <td>{r.current ?? '—'}</td>
+                          <td>{r.power ?? '—'}</td>
+                          <td>{r.eff ?? '—'}</td>
+                          <td>{r.temp ?? '—'}</td>
                         </tr>
-                      </thead>
-                      <tbody>
-                        {t.rows.map((r: any) => (
-                          <tr>
-                            <td>{r.throttle}</td>
-                            {hasCol(t.rows, 'rpm') && <td>{r.rpm ?? '—'}</td>}
-                            <td>{r.voltage ?? '—'}</td>
-                            <td>{r.thrust ?? '—'}</td>
-                            {hasCol(t.rows, 'torque') && <td>{r.torque ?? '—'}</td>}
-                            <td>{r.current ?? '—'}</td>
-                            <td>{r.power ?? '—'}</td>
-                            <td>{r.eff ?? '—'}</td>
-                            <td>{r.temp ?? '—'}</td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                    {t.note && <div class="testnote" style="margin-top: 8px;">{t.note}</div>}
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <div class="panel-empty">Thrust data coming soon</div>
-            )}
-          </div>
+                      ))}
+                    </tbody>
+                  </table>
+                  {t.note && <div class="testnote" style="margin-top: 8px;">{t.note}</div>}
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div class="panel-empty">Thrust data coming soon</div>
+          )}
+        </div>
 
-          <div class="tab-panel" data-panel="drawing">
-            {d.datasheet ? (
-              <div class="datasheet" style="margin-top:0;">
-                <a class="datasheet-link" href={`${base}${d.datasheet}`} target="_blank" rel="noopener" download>
-                  <img src={`${base}${d.datasheet}`} alt={`${d.name} drawing`} />
-                  <span class="datasheet-cta">Download drawing (PNG)</span>
-                </a>
-              </div>
-            ) : (
-              <div class="panel-empty">Drawing coming soon</div>
-            )}
-          </div>
+        <div class="tab-panel" data-panel="drawing">
+          {d.datasheet ? (
+            <div class="datasheet" style="margin-top:0;">
+              <a class="datasheet-link" href={`${base}${d.datasheet}`} target="_blank" rel="noopener" download>
+                <img src={`${base}${d.datasheet}`} alt={`${d.name} drawing`} />
+                <span class="datasheet-cta">Download drawing (PNG)</span>
+              </a>
+            </div>
+          ) : (
+            <div class="panel-empty">Drawing coming soon</div>
+          )}
+        </div>
 
-          <div class="tab-panel" data-panel="gallery">
-            <Gallery gallery={d.gallery} image={d.image} name={d.name} />
-          </div>
-        </Tabs>
-      </div>
+        <div class="tab-panel" data-panel="gallery">
+          <Gallery gallery={d.gallery} image={d.image} name={d.name} />
+        </div>
+      </Tabs>
     </div>
-  </section>
+  </ProductOverview>
 </Layout>

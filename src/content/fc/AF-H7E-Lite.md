@@ -51,7 +51,10 @@ specs:
     value: 16 × 30 mm / M3 (4 blind holes in the base, 3 mm thread)
   - key: Supported F/W
     value: novaX ArduPilot (Copter and Plane releases)
-description: AF-H7E Lite keeps the AF-H7E STM32H753 compute module and sensor module on a compact carrier without the IO co-processor. All 12 PWM outputs and an SBUS output come straight from the flight-controller MCU, with two 6-pin GPS ports on opposite edges for a redundant pair, two dedicated I2C ports, dual CAN, 100 Mbps Ethernet, redundant power inputs and a 5-pin RC input that takes AF-H7E cables. A heater on the IMU board holds the sensors at 45 °C (BRD_HEAT_TARG), keeping gyro and accelerometer bias steady from a cold start to a hot day; the RM3100 compass reading is corrected for the heater current. The two IMUs come from different manufacturers — ICM-42688-P (TDK InvenSense) and BMI088 (Bosch) — and the RM3100 (PNI) compass is fitted. Four M3 blind holes in the base (16 × 30 mm) let it screw down onto a mounting plate instead of being taped.
+description: |
+  The AF-H7E Lite uses the AF-H7E compute and sensor modules on a compact carrier. The main processor drives all 12 PWM outputs directly. Two GPS ports and dual power inputs support redundant connections.
+
+  The IMU heater targets 45 °C. The compass reading compensates for heater current. The five-pin RC input accepts AF-H7E cables.
 pinoutImage: /images/products/fc_AF-H7E-Lite_pinout.png
 pinoutNotes: |
   On every JST connector pin 1 is the supply pin and the last pin is GND, following the Pixhawk connector standard.

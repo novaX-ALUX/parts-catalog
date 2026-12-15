@@ -40,8 +40,9 @@ img { display: block; max-width: 100%; height: auto; }
 }
 .site-brand .dot { width: 6px; height: 6px; border-radius: 50%; background: #fff; opacity: 0.8; }
 .site-brand small { font-weight: 400; opacity: 0.65; letter-spacing: 0.08em; font-size: 11px; text-transform: uppercase; }
-.site-nav { display: flex; gap: 4px; }
+.site-nav { display: flex; gap: 4px; overflow-x: auto; }
 .site-nav a {
+  white-space: nowrap;
   padding: 8px 14px; font-size: 13px; letter-spacing: 0.04em;
   opacity: 0.78; border-radius: var(--radius); transition: opacity 0.15s, background 0.15s;
 }
@@ -105,7 +106,7 @@ img { display: block; max-width: 100%; height: auto; }
   overflow: hidden; transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
   display: flex; flex-direction: column;
 }
-.card:hover {
+a.card:hover {
   border-color: var(--ink-3); box-shadow: var(--shadow-md); transform: translateY(-2px);
 }
 .card .imgwrap {
@@ -180,6 +181,7 @@ img { display: block; max-width: 100%; height: auto; }
 .detail-body .row {
   display: grid; grid-template-columns: 1fr 1.4fr; gap: 40px; align-items: start;
 }
+.detail-body .row > * { min-width: 0; }
 .detail-body .right-col {
   display: flex; flex-direction: column; gap: 32px;
 }
@@ -205,6 +207,7 @@ img { display: block; max-width: 100%; height: auto; }
 }
 .spec-grid {
   display: grid;
+  overflow-wrap: anywhere;
   grid-template-columns: 110px 1fr 110px 1fr;
   row-gap: 18px; column-gap: 20px;
   align-items: baseline;
@@ -214,6 +217,9 @@ img { display: block; max-width: 100%; height: auto; }
   color: #909090; font-weight: 400;
 }
 .spec-grid .v { font-size: 14px; color: var(--ink); }
+@media (min-width: 881px) and (max-width: 1080px) {
+  .right-col .spec-grid { grid-template-columns: 110px 1fr; }
+}
 @media (max-width: 720px) {
   .spec-grid { grid-template-columns: 110px 1fr; }
 }
@@ -483,6 +489,9 @@ img { display: block; max-width: 100%; height: auto; }
 
   /* Spec table */
   .spec-grid { grid-template-columns: 110px 1fr; row-gap: 14px; }
+  .cfg-table { overflow-wrap: anywhere; }
+  .cfg-table th, .cfg-table td { padding-inline: 6px; }
+  .pin-table td:nth-child(2) { width: 32%; }
 
   /* Thrust table — horizontal scroll wrapper */
   .thrust .prop { overflow-x: auto; -webkit-overflow-scrolling: touch; }

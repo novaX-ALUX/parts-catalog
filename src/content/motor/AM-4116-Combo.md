@@ -1,7 +1,7 @@
 ---
 name: AM-4116 Combo
 ndaa: true
-tagline: AM-4116 480KV Motor + AE-6S 60A FOC TI ESC · Arm-End Power Set · 6S LiPo
+tagline: "KV480 motor with integrated 6S controller · DroneCAN"
 image: /images/products/motor_AM4116-Combo.png
 order: 81
 gallery:
@@ -13,7 +13,7 @@ gallery:
   - { src: /images/products/motor_AM4116-Combo_top.png, caption: Top }
   - { src: /images/products/motor_AM4116-Combo_bottom.png, caption: Bottom }
 specs:
-  - { key: Motor, value: "AM-4116 (Φ45.7 × 43 mm stator · 12N14P)" }
+  - { key: Motor, value: "AM-4116 · 12N14P · Ø45.8 × 41.5 mm (motor only, CAD)" }
   - { key: KV Value, value: "KV480" }
   - { key: ESC, value: "AE-6S 60A FOC TI — TI C2000 sensorless FOC · 60 A continuous" }
   - { key: Voltage Range, value: "6S LiPo (max 25.2 V)" }
@@ -26,11 +26,7 @@ specs:
   - { key: Leads, value: "Power 80 mm with XT60 male · CAN lead 500 mm" }
   - { key: Size, value: "70 × 123 × 65 mm (case and motor, leads not included)" }
 description: |
-  AM-4116 Combo is the AM-4116 480KV outrunner motor with the AE-6S 60A FOC TI ESC built into the
-  arm-end case right under it. The motor leads run from the motor into the case through a
-  three-hole grommet, a front LED nav light sits behind a clear lens, and the power and CAN
-  leads leave through the arm clamp: 80 mm power leads end in an XT60 male plug and the CAN
-  lead is 500 mm. On the thrust stand (24.3 V, 16-inch prop) it reached 5.0 kg at full throttle;
-  above 80 % keep it to 10 seconds at a time. Motor and ESC details are on the AM-4116 and
-  AE-6S 60A FOC TI pages.
+  The AM-4116 Combo pairs a KV480 motor with the AE-6S 60A FOC TI controller in an arm-end case. Limit operation above 80% throttle to 10 seconds at a time.
+
+  The motor leads enter the case through a three-hole grommet. Power and CAN leads exit through the arm clamp. The thrust measurement used a 16-inch propeller at 24.3 V.
 ---

@@ -22,5 +22,5 @@ specs:
   - { key: Lens Options (SoC), value: "9 mm (HFOV 48.8°) / 19 mm (HFOV 23.2°) / 13.4 mm (HFOV 32°)" }
   - { key: Lens Options (FPGA), value: "9 mm (20 × 20 × 38 mm) / 6.8 mm (HFOV 62°)" }
 description: |
-  AC-THE02F is a thermal imaging module based on a Vox detector, available in SoC and FPGA variants to match different integration and processing requirements.
+  The AC-THE02F captures 640 × 512 thermal images. Choose the SoC version for USB 2.0 output or the FPGA version for analog PAL or NTSC video.
 ---

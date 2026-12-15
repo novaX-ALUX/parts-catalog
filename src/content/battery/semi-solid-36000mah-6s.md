@@ -11,4 +11,6 @@ specs:
   - { key: Nominal Energy, value: 799.2 Wh }
   - { key: Discharge Rating, value: 3–5C }
   - { key: Weight, value: "2,350 g" }
+description: |
+  This 6S semi-solid pack stores a nominal 799.2 Wh at 22.2 V. It weighs 2,350 g and carries a 3–5C discharge rating.
 ---

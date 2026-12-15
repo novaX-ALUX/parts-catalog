@@ -1,0 +1,66 @@
+---
+import { CATEGORY_LABEL } from '../content.config';
+import { displayName } from '../lib/display-name';
+import { overview } from '../lib/product-overview.mjs';
+import SpecTable from './SpecTable.astro';
+
+interface Props {
+  category: string;
+  product: {
+    name: string;
+    tagline?: string;
+    image?: string;
+    description?: string;
+    ndaa?: boolean;
+    comingSoon?: boolean;
+    specs: { key: string; value: string }[];
+  };
+}
+const { category, product } = Astro.props;
+const title = displayName(category, product);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const rendering = category === 'battery' && !!product.image;
+const kind = category === 'motor' ? 'Motor' : 'Product';
+const { intro, notes, main, details, notice } = overview(category, product);
+---
+<section class="detail-hero">
+  <div class="container">
+    <div class="crumbs"><a href={base + '/#' + category}>{CATEGORY_LABEL[category]}</a></div>
+    <div class="meta">{category === 'battery'
+      ? (rendering ? 'Battery · Design rendering' : 'Battery')
+      : `${kind} · Catalog 2026`}</div>
+    <h1>{title}{product.comingSoon && <span class="soon">Coming Soon</span>}{product.ndaa && <span class="ndaa">NDAA Available</span>}</h1>
+    {product.tagline && <div class="tag">{product.tagline}</div>}
+  </div>
+</section>
+
+<section class="detail-body">
+  <div class="container">
+    <div data-overview={category}>
+      <div class="row">
+        <div>
+          <div class="card">
+            <div class:list={['imgwrap', { placeholder: !product.image }]}>
+              {product.image ? <img src={base + product.image} alt={title + (rendering ? ' design rendering' : '')} /> : 'No image yet'}
+            </div>
+            {notice && <div class="body">
+              <div class="tag" data-notice={notice.key}>{notice.value}</div>
+            </div>}
+          </div>
+        </div>
+        <div class="right-col">
+          {intro && <div class="spec-card">
+            <div class="head">Description</div>
+            <div class="prose"><p>{intro}</p></div>
+          </div>}
+          {main.length > 0 && <SpecTable title="Key Specifications" specs={main} />}
+        </div>
+      </div>
+      {(details.length > 0 || notes.length > 0) && <div class="tabs-section">
+        {details.length > 0 && <SpecTable title="Technical Details" specs={details} />}
+        {notes.length > 0 && <div class="prose panel-notes" data-notes>{notes.map(note => <p>{note}</p>)}</div>}
+      </div>}
+    </div>
+    <slot />
+  </div>
+</section>

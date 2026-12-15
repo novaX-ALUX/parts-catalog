@@ -17,5 +17,5 @@ specs:
   - { key: Power Consumption, value: "1.0 W" }
   - { key: Manufacturer, value: "ER Co., Ltd." }
 description: |
-  AC-GM1X is an FPV gimbal designed for 19 mm cameras, providing stabilized footage with ±0.005° stabilization and ±120° pitch travel for FPV and inspection workloads.
+  The AC-GM1X stabilizes a 19 mm FPV camera with ±120° of pitch travel. It accepts PWM or UART control and runs from a 7–26 V supply.
 ---

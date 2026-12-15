@@ -64,7 +64,7 @@ specs:
   - { key: Size, value: "84 × 35 × 20 mm (aluminium case, rubber grommet on every wire)" }
   - { key: Firmware, value: "novaX FOC App V1.62 (motor chip) · DroneCAN 1.14 with CAN bootloader V1.2 (CAN chip), both updated over DroneCAN" }
 description: |
-  AE-14S 60A FOC is a field-oriented-control ESC for 6–14S heavy-lift aircraft, sealed in an aluminium case. A TI C2000 (TMS320F28027F) runs the motor and an STM32F103 talks DroneCAN to the autopilot. Throttle comes over isolated DroneCAN on a JST-GH 4P cable; voltage, current, rpm, temperature and fault flags go back the same way. A second cable with a round 6-pin plug reads the motor's magnetic encoder, so the ESC measures the motor on the aircraft (auto_cal) and can park the propeller at a stored angle (prop_align). Over-current is limited every switching cycle and heat only lowers the current limit (never below 50 %), so an overloaded or hot ESC keeps the motor turning to land; only a real short circuit switches the motor off, and it is retried. Firmware updates go over DroneCAN with the case closed.
+  The AE-14S 60A FOC uses a magnetic encoder for motor control and propeller parking. It is rated for 30 A continuous and 60 A for 10 seconds. DroneCAN carries telemetry and firmware updates through the sealed case.
 firmware:
   - kind: "Motor chip app (.bin · DroneCAN update)"
     file: /firmware/esc/ae-14s-60a-foc/novaX_AE-14S-60A-FOC_MotorChip_v1.62_App_CAN.bin

@@ -21,5 +21,5 @@ specs:
   - { key: Supported Protocols, value: "DShot150 / 300 / 600, MultiShot, OneShot" }
   - { key: Firmware, value: "BLHeli-S, novaX ef 1.0" }
 description: |
-  AE-4S 55A is a compact 4S ESC with an 8-bit EFM8BB21 MCU, delivering 55 A continuous current in a 45.5 × 52.2 mm footprint. Supports BLHeli-S and novaX ef 1.0 firmware. Designed for Blade8-class platforms requiring lightweight power delivery.
+  The AE-4S 55A is a 14.8 g speed controller for Blade8-class builds. It supports 3–4S packs, delivers 55 A continuously and runs BLHeli-S or novaX ef 1.0.
 ---

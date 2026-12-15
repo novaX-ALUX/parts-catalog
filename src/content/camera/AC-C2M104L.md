@@ -20,5 +20,5 @@ specs:
   - { key: Lens Mount, value: "M12 S mount" }
   - { key: Module Size, value: "23 × 19 × 27 mm" }
 description: |
-  AC-C2M104L is a 1920 × 1080 FPV camera module with an integrated image sensor, ISP and communication interface in a single compact unit.
+  The AC-C2M104L captures 1080p video at 60 fps over MIPI. The module combines a sensor, image processor and M12 lens mount with a 100° horizontal field of view.
 ---

@@ -11,4 +11,6 @@ specs:
   - { key: Nominal Energy, value: 355.2 Wh }
   - { key: Discharge Rating, value: 15C }
   - { key: Weight, value: "1,914 g" }
+description: |
+  This 6S LiPo pack stores a nominal 355.2 Wh at 22.2 V. It weighs 1,914 g and carries a 15C discharge rating.
 ---

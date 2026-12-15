@@ -23,7 +23,7 @@ specs:
   - { key: Supported Protocols, value: "DShot150 / 300 / 600, MultiShot, OneShot" }
   - { key: Firmware, value: "AM32, novaX ef 1.0" }
 description: |
-  AE-6S 60A is a 32-bit ESC rated for 6S LiPo and 60 A continuous current. Supports DShot150 / 300 / 600, MultiShot and OneShot protocols with BDShot telemetry. Compatible with AM32 and novaX ef 1.0 firmware. Designed for X-Blade 10/15 class platforms.
+  The AE-6S 60A is a 32-bit speed controller for X-Blade 10/15 platforms. It supports 4–6S packs, bidirectional DShot and current sensing.
 firmware:
   - kind: "Bootloader (AT32F415 · SWD)"
     file: /firmware/esc/am32/novaX_12S_F415_2.29_Bootloader_PB4_32K_V16.hex
