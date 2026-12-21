@@ -20,7 +20,7 @@ specs:
   - { key: Size, value: "37 × 37 mm" }
   - { key: Mount Hole, value: "30.5 × 30.5 mm / Ø4 mm (holes open to the corners)" }
   - { key: Weight, value: "8 g (design target)" }
-  - { key: Validation Status, value: "Design stage — schematic and component placement checked (2026-11-24). Routing and samples come next; the Betaflight build for this board is in the Firmware tab." }
+  - { key: Validation Status, value: "Sample boards built (December 2026); bench test in progress — all UARTs, GPS and a CRSF receiver checked on 2026-12-21. The Betaflight build for this board is in the Firmware tab." }
 description: |
   The AF-F7 nano is designed for 3–8S builds with a 30.5 mm mounting pattern. It combines motion sensing, a barometer and 16 MB of onboard flight logging. The A in the ALUX logo marks the front of the board.
 pinoutImages:
@@ -101,15 +101,17 @@ pinTable:
       - { pin: GND, signal: GND, function: "Ground" }
       - { pin: LED, signal: LED, function: "WS2812 LED strip (INAV)" }
 firmware:
-  - kind: "Betaflight (.hex for Betaflight Configurator)"
-    file: /firmware/fc/af-f7-nano/AF-F7_nano-v0.1.0-Betaflight.hex
-    version: "0.1.0"
-    date: "2026-11-25"
-    size: "1.1 MB"
-    sha256: "baddeb7674b1da040e969c7e431735b42ebd17f1eb4c71b1f26f71f50f03c93c"
-    notes: "Betaflight 2026.6.0-alpha (source 3c879a0) with the AF-F7_nano target config (BOARD_NAME AF-F7_nano · manufacturer NOVX). Full image from 0x08000000 - flash it with Betaflight Configurator → Firmware Flasher → Load Firmware [Local]."
+  - kind: "Betaflight (.hex for Betaflight App 2026.12 or newer)"
+    file: /firmware/fc/af-f7-nano/AF-F7_nano-v0.2.1-Betaflight-2026.12.2.hex
+    version: "0.2.1"
+    date: "2026-12-17"
+    size: "1.3 MB"
+    sha256: "1b866b9fdee9d98872688dcec299a8b40d3cf05d24dcc7f6d8efc63685a37401"
+    notes: "Betaflight 2026.12.2 (source f2dcc029b) with the AF-F7_nano target config (BOARD_NAME AF-F7_nano · manufacturer NOVX), with GPS and the LED strip switched on (512 KB Betaflight builds leave both out). The board reports firmware version 2026.12.2 - the Betaflight version. Full image from 0x08000000 - flash it with Betaflight App 2026.12 or newer → Firmware Flasher → Load Firmware [Local]."
 firmwareNotes: |
-  Betaflight for AF-F7 nano, built on Windows from the pinned Betaflight source with this board's target config: pins as the Betaflight RRIOT_F722 (Ewing F7) target, BMI270 gyro, BMP390 barometer, AT7456E OSD, blackbox on the 16 MB flash, LED strip on the LED pad, vbat_scale 101. To flash, hold the BOOT button on the top while plugging in USB (DFU), then load the .hex in Betaflight Configurator → Firmware Flasher → Load Firmware [Local]. The board is not built yet, so this image has not run on hardware. INAV images will be listed here later.
+  Betaflight for AF-F7 nano, built on Windows from the pinned Betaflight source with this board's target config: pins as the Betaflight RRIOT_F722 (Ewing F7) target, BMI270 gyro, BMP390 barometer, AT7456E OSD, blackbox on the 16 MB flash, GPS on UART3, LED strip on the LED pad, vbat_scale 101. To flash, hold the BOOT button on the top while plugging in USB (DFU), then load the .hex in Betaflight App → Firmware Flasher → Load Firmware [Local].
+  Use Betaflight App 2026.12 or newer. From 2026.12 each feature sets its own port in its own tab (Receiver, GPS, VTX, OSD, Motors) and the Ports tab only shows them; an older app shows every port as unassigned and cannot save port settings. In the CLI, for example: feature GPS, set gps_uart = UART3, save.
+  Checked on a sample board on 2026-12-21: all UARTs, GPS on UART3 and a CRSF receiver on UART1. INAV images will be listed here later.
 gallery:
   - { src: /images/products/fc_AF-F7-nano_iso.png, caption: "Isometric — 3D render, design stage (before routing)" }
   - { src: /images/products/fc_AF-F7-nano_front.png, caption: Front }
