@@ -1,4 +1,8 @@
 ---
+import { publicDir } from 'astro:config/server';
+import { readFirmwareMetadata } from '../lib/firmware-metadata.mjs';
+import { groupFamilies, versionLabel } from '../lib/firmware-groups.mjs';
+
 interface FirmwareItem {
   kind: string;
   file: string;
@@ -18,6 +22,19 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 // or a full external URL such as a GitHub Release asset download link.
 const isExternal = (f: string) => /^https?:\/\//.test(f);
 const hrefOf = (f: string) => (isExternal(f) ? f : `${base}${f}`);
+// ArduPilot base of each hosted image, read from the file itself ('' for other firmware and
+// for external release links). A missing /firmware/ file stops the build: its link would be dead.
+const apOf = (f: string) => {
+  if (isExternal(f)) return { apName: '', apVersion: '' };
+  const { apName, apVersion } = readFirmwareMetadata(publicDir, f);
+  return { apName, apVersion };
+};
+// One line per file family; older versions are pre-rendered rows the picker swaps in, so the
+// newest is what shows without JavaScript and every version keeps its own link, SHA and notes.
+const families = groupFamilies(items).map((g, fi) => {
+  const rows = g.items.map((it) => ({ ...it, ...apOf(it.file) }));
+  return { fi, rows, options: rows.map((r, i) => ({ value: r.version, label: versionLabel(r.version, r.apName, r.apVersion, i === 0) })) };
+});
 ---
 <div class="firmware-list">
   <table class="fw-table">
@@ -31,13 +48,19 @@ const hrefOf = (f: string) => (isExternal(f) ? f : `${base}${f}`);
       </tr>
     </thead>
     <tbody>
-      {items.map((it) => (
-        <tr>
+      {families.flatMap(({ fi, rows, options }) => rows.map((it, vi) => (
+        <tr data-fam={fi} data-ver={it.version} hidden={vi > 0}>
           <td>
             <div class="fw-kind">{it.kind}</div>
             {it.notes && <div class="fw-notes">{it.notes}</div>}
           </td>
-          <td>{it.version}</td>
+          <td>
+            {options.length > 1
+              ? <select class="fw-ver" data-fam={fi} aria-label={`${productName} ${it.kind} version`}>
+                  {options.map((o) => <option value={o.value} selected={o.value === it.version}>{o.label}</option>)}
+                </select>
+              : <>{it.version}{it.apVersion && <div class="fw-ap">{it.apName} {it.apVersion}</div>}</>}
+          </td>
           <td>{it.date ?? '—'}</td>
           <td>{it.size ?? '—'}</td>
           <td>
@@ -47,10 +70,27 @@ const hrefOf = (f: string) => (isExternal(f) ? f : `${base}${f}`);
             {it.sha256 && <div class="fw-sha">SHA-256: <code>{it.sha256}</code></div>}
           </td>
         </tr>
-      ))}
+      )))}
     </tbody>
   </table>
 </div>
+
+<script>
+  // Version picker: show the chosen version's row of the same family, hide the others.
+  document.querySelectorAll<HTMLSelectElement>('select.fw-ver').forEach((sel) => sel.addEventListener('change', () => {
+    const body = sel.closest('tbody');
+    if (!body) return;
+    const want = sel.value;
+    const rows = [...body.querySelectorAll<HTMLTableRowElement>(`tr[data-fam="${sel.dataset.fam}"]`)];
+    const next = rows.find((tr) => tr.dataset.ver === want);
+    if (!next) return;
+    rows.forEach((tr) => { tr.hidden = tr !== next; });
+    // Each row's picker names its own version; put this one back and hand focus to the new row's.
+    sel.value = sel.closest('tr')?.dataset.ver ?? want;
+    const nextSel = next.querySelector<HTMLSelectElement>('select.fw-ver');
+    if (nextSel) { nextSel.value = want; nextSel.focus(); }
+  }));
+</script>
 
 <style>
   .firmware-list { margin-top: 8px; max-width: 100%; overflow-x: auto; }
@@ -70,6 +110,8 @@ const hrefOf = (f: string) => (isExternal(f) ? f : `${base}${f}`);
   .fw-table td:nth-child(2), .fw-table td:nth-child(3), .fw-table td:nth-child(4) { white-space: nowrap; } /* version, date, size: a long SHA-256 must not squeeze "2026-11-11" onto two lines */
   .fw-kind { font-weight: 600; color: #222; }
   .fw-notes { color: #777; font-size: 12.5px; margin-top: 3px; }
+  .fw-ap { color: #777; font-size: 12px; margin-top: 3px; }
+  .fw-ver { font: inherit; font-size: 13px; color: inherit; background: #fff; border: 1px solid #e2e2e2; border-radius: 6px; padding: 5px 7px; max-width: 100%; }
   .fw-dl {
     display: inline-block;
     color: #1a73e8;

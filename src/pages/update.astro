@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import { getCollection } from 'astro:content';
 import { publicDir } from 'astro:config/server';
 import { readFirmwareMetadata } from '../lib/firmware-metadata.mjs';
+import { groupFamilies, versionLabel, isSecureBoot } from '../lib/firmware-groups.mjs';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
@@ -29,7 +30,9 @@ const VEHICLES = [
   { key: 'copter', label: 'Multicopter' },
   { key: 'plane', label: 'VTOL / Plane' },
 ] as const;
-type Row = { product: string; version: string; kind: string; method: string; path: string; file: string; size: string; family: string; mcu: string; signed: boolean; cat: string; vehicle: string; group: string; sha256?: string };
+type Row = { product: string; version: string; kind: string; method: string; path: string; file: string; size: string; family: string; mcu: string; signed: boolean; cat: string; vehicle: string; group: string; sha256?: string; apName: string; apVersion: string };
+// Blue tag text for the ArduPilot base read out of the file ('' = not an ArduPilot build).
+const apTag = (r: Row) => !r.apVersion ? '' : r.apName === 'AP_Periph' ? `AP_Periph ${r.apVersion}` : `ardupilot ${r.apVersion}`;
 const rows: Row[] = [];
 for (const { entry: e, cat } of all) {
   // The DFU chip guard needs each board's MCU family (F4/F7/H7), read from its specs.
@@ -80,8 +83,14 @@ function tree(list: Row[]): Group[] {
 const fwTree = tree(fwRows), dfuTree = tree(dfuRows);
 // One navigation serves both modes, so its markup is the union of the two. Each entry carries
 // a per-mode count and the script hides the ones that would read "0" in the active mode.
-const count = (t: Group[], key: string) =>
-  t.flatMap((g) => [g, ...g.subs]).find((g) => g.key === key)?.rows.length ?? 0;
+// One line per board + file family with a version picker (newest shown, older rows swapped in),
+// so the counts are lines, not files.
+const fams = (list: Row[]) => groupFamilies(list, (r: Row) => r.file, (r: Row) => r.version, (r: Row) => r.product) as { key: string; items: Row[] }[];
+const lines = (list: Row[]) => fams(list).length;
+const count = (t: Group[], key: string) => {
+  const g = t.flatMap((x) => [x, ...x.subs]).find((x) => x.key === key);
+  return g ? lines(g.rows) : 0;
+};
 const navKeys = [...new Set([...fwTree, ...dfuTree].flatMap((g) => [g.key, ...g.subs.map((s) => s.key)]))];
 const nav = navKeys.map((key) => ({ key, label: label(key.split(':').pop()!), sub: key.includes(':'), fw: count(fwTree, key), dfu: count(dfuTree, key) }));
 const vehicleLabel = (key: string) => VEHICLES.find((v) => v.key === key)?.label ?? '';
@@ -115,7 +124,7 @@ const vehicleLabel = (key: string) => VEHICLES.find((v) => v.key === key)?.label
 
       <div class="picker">
         <nav class="catnav" aria-label="Firmware categories">
-          <button class="on" data-side="all" data-n-fw={fwRows.length} data-n-dfu={dfuRows.length}>All <span>{fwRows.length}</span></button>
+          <button class="on" data-side="all" data-n-fw={lines(fwRows)} data-n-dfu={lines(dfuRows)}>All <span>{lines(fwRows)}</span></button>
           {nav.map((n) => (
             <button class={n.sub ? 'sub' : ''} data-side={n.key} data-n-fw={n.fw} data-n-dfu={n.dfu}>{n.label} <span>{n.fw}</span></button>
           ))}
@@ -126,24 +135,30 @@ const vehicleLabel = (key: string) => VEHICLES.find((v) => v.key === key)?.label
           <div class="card">
             <div class="head">Select firmware <span id="listmode">(application image)</span></div>
             <table class="cfg-table fwsel">
-              <thead><tr><th style="width:34px"></th><th>Product</th><th style="width:118px">Vehicle</th><th style="width:74px">Version</th><th>File</th></tr></thead>
+              <thead><tr><th style="width:34px"></th><th>Product</th><th style="width:118px">Vehicle</th><th>Version</th><th>File</th></tr></thead>
               {[{ mode: 'fw', groups: fwTree, empty: 'No web-flashable app firmware yet.' },
                 { mode: 'dfu', groups: dfuTree, empty: 'No web-flashable recovery image yet.' }].map(({ mode, groups, empty }) => (
                 <tbody data-list={mode} hidden={mode === 'dfu'}>
                   {groups.length === 0 && <tr><td colspan="5" class="empty">{empty}</td></tr>}
                   {groups.map((g) => [
-                    <tr class="grp" data-grp={g.key}><td colspan="5">{g.label} <span class="n">{g.rows.length}</span></td></tr>,
+                    <tr class="grp" data-grp={g.key}><td colspan="5">{g.label} <span class="n">{lines(g.rows)}</span></td></tr>,
                     ...(g.subs.length ? g.subs : [g]).flatMap((s) => [
-                      ...(g.subs.length ? [<tr class="grp lvl2" data-grp={s.key}><td colspan="5">{s.label} <span class="n">{s.rows.length}</span></td></tr>] : []),
-                      ...s.rows.map((r) => (
-                        <tr class="fwrow" data-method={r.method} data-path={r.path} data-sha256={r.sha256 ?? ''} data-name={`${r.product} ${r.version}`} data-family={r.family} data-mcu={r.mcu} data-signed={r.signed ? "1" : "0"} data-group={r.group}>
+                      ...(g.subs.length ? [<tr class="grp lvl2" data-grp={s.key}><td colspan="5">{s.label} <span class="n">{lines(s.rows)}</span></td></tr>] : []),
+                      ...fams(s.rows).flatMap((f, fi) => f.items.map((r, vi) => (
+                        <tr class={vi ? 'fwrow fwalt' : 'fwrow'} data-fam={`${mode}-${s.key}-${fi}`} data-ver={r.version} data-method={r.method} data-path={r.path} data-sha256={r.sha256 ?? ''} data-name={`${r.product} ${r.version}`} data-family={r.family} data-mcu={r.mcu} data-signed={r.signed ? "1" : "0"} data-group={r.group}>
                           <td><span class="rad" data-radio></span></td>
-                          <td class="pname">{r.product}</td>
+                          <td class="pname">{r.product}{isSecureBoot(r.file) && <span class="sbtag">Secure boot</span>}</td>
                           <td>{r.vehicle ? <span class={`veh ${r.vehicle}`}>{vehicleLabel(r.vehicle)}</span> : <span class="veh none">—</span>}</td>
-                          <td>{r.version}</td>
-                          <td><code>{r.file}</code> <span class="mtag">{r.method}</span>{r.size && <span class="fsize">{r.size}</span>}</td>
+                          <td class="ver">{f.items.length > 1
+                            ? <select class="fw-ver" data-fam={`${mode}-${s.key}-${fi}`} aria-label={`${r.product} ${r.file} version`}>
+                                {f.items.map((o, oi) => <option value={o.version} selected={o.version === r.version}>{versionLabel(o.version, o.apName, o.apVersion, oi === 0)}</option>)}
+                              </select>
+                            : r.version}</td>
+                          <td><code>{r.file}</code> {r.method === 'ardupilot' && r.apName === 'ArduPilot'
+                            ? <span class="mtag">{apTag(r)}</span>
+                            : <><span class="mtag">{r.method}</span>{apTag(r) && <span class="mtag">{apTag(r)}</span>}</>}{r.size && <span class="fsize">{r.size}</span>}</td>
                         </tr>
-                      )),
+                      ))),
                     ]),
                   ])}
                   <tr class="nohit" hidden><td colspan="5" class="empty">Nothing matches that search.</td></tr>
@@ -209,12 +224,16 @@ const vehicleLabel = (key: string) => VEHICLES.find((v) => v.key === key)?.label
   .veh.plane { background: #e9f6ec; color: #1f6b33; }
   .veh.none { color: var(--ink-4); font-weight: 500; }
   .fwsel .pname { white-space: nowrap; }
+  .fwsel tr.fwalt { display: none; } /* older versions of a line: swapped in by its version picker */
+  .fwsel .ver { white-space: nowrap; }
+  .fw-ver { font: inherit; font-size: 12.5px; color: inherit; background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; cursor: pointer; }
+  .sbtag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 10px; background: #e9f6ec; color: #1f6b33; margin-left: 6px; }
   .fwsel .fwrow { cursor: pointer; }
   .fwsel .fwrow.sel td { background: #f3f8ff; }
   .fwsel .empty { color: var(--ink-4); text-align: center; }
   .rad { width: 15px; height: 15px; border-radius: 50%; border: 2px solid #bbb; display: inline-block; vertical-align: middle; }
   .fwrow.sel .rad { border-color: var(--blue, #1a73e8); box-shadow: inset 0 0 0 3px var(--blue, #1a73e8); }
-  .mtag { font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 5px; background: #eef; color: #3651c9; margin-left: 6px; }
+  .mtag { display: inline-block; white-space: nowrap; font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 5px; background: #eef; color: #3651c9; margin-left: 6px; } /* "ardupilot 4.6.3" is one chip: never split across lines */
   .drop { display: block; margin: 4px 18px 16px; padding: 14px; border: 1px dashed var(--line); border-radius: 8px; color: var(--ink-4); font-size: 12.5px; text-align: center; cursor: pointer; }
   .drop.over { border-color: var(--blue, #1a73e8); color: var(--blue, #1a73e8); }
   .actions { display: flex; align-items: center; gap: 16px; margin: 16px 0; }
@@ -386,11 +405,11 @@ const vehicleLabel = (key: string) => VEHICLES.find((v) => v.key === key)?.label
       const inSide = side === 'all' || g === side || g.startsWith(side + ':');
       const inFind = !q || (tr.textContent || '').toLowerCase().includes(q);
       tr.hidden = !(inSide && inFind);
-      if (!tr.hidden) hits++;
+      if (!tr.hidden && !tr.classList.contains('fwalt')) hits++;
     });
     list.querySelectorAll<HTMLElement>('tr.grp').forEach((g) => {
       const key = g.dataset.grp || '';
-      g.hidden = ![...list.querySelectorAll<HTMLElement>('tr.fwrow')]
+      g.hidden = ![...list.querySelectorAll<HTMLElement>('tr.fwrow:not(.fwalt)')]
         .some((tr) => !tr.hidden && (tr.dataset.group === key || (tr.dataset.group || '').startsWith(key + ':')));
     });
     (list.querySelector('tr.nohit') as HTMLElement).hidden = hits > 0;
@@ -401,6 +420,27 @@ const vehicleLabel = (key: string) => VEHICLES.find((v) => v.key === key)?.label
   }));
   findBox.addEventListener('input', applyFilter);
   applyFilter();
+
+  // ---- version picker: one line per board + file family ----
+  // Swap the chosen version's row in; a selected line stays selected, now on that version's file.
+  document.querySelectorAll<HTMLSelectElement>('select.fw-ver').forEach((sel) => {
+    sel.addEventListener('click', (e) => e.stopPropagation()); // opening the picker is not a row pick
+    sel.addEventListener('change', () => {
+      const cur = sel.closest('tr') as HTMLTableRowElement;
+      const want = sel.value;
+      const next = [...cur.parentElement!.querySelectorAll<HTMLTableRowElement>(`tr.fwrow[data-fam="${sel.dataset.fam}"]`)]
+        .find((tr) => tr.dataset.ver === want);
+      sel.value = cur.dataset.ver || want; // each row's picker names its own version
+      if (!next || next === cur) return;
+      if (handheldBusy && cur.classList.contains('sel')) { log('Wait — the ESC Setup transfer is still running.', 'pend'); return; }
+      cur.classList.add('fwalt'); next.classList.remove('fwalt');
+      const nextSel = next.querySelector<HTMLSelectElement>('select.fw-ver');
+      if (nextSel) nextSel.value = want;
+      applyFilter();
+      if (cur.classList.contains('sel')) next.click();
+      nextSel?.focus();
+    });
+  });
 
   // ---- Software DFU (no BOOT0 button): from the running app (Web Serial), send the
   // ArduPilot boot-to-DFU magic; the board resets into the ST ROM DFU (0483:DF11). Then the
