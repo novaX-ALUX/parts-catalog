@@ -299,11 +299,15 @@ test('every FC product states its ArduPilot serial mapping (SERIAL_ORDER in the 
 });
 
 // 2026-10-24 이사님 #oa01b41c3 "깃에 v2 넣어서 커밍순으로 하고 핀아웃까지 제대로" — V2 회로(fc/AF-H7-nano-V2 v0.0.12) 그대로.
-test('AF-H7 nano V2: listed after AF-H7 nano (Coming Soon removed 2026-11-24), ESC port = AE-8S-60A 4-in-1 V2 pin numbers, ports in the common order', () => {
+test('AF-H7 nano V2: listed after AF-H7 nano (Coming Soon removed 2026-11-24), ESC port = AE-8S-60A 4-in-1 V2 pin numbers, ports in the common order, V2 firmware images only', () => {
   const v2 = product('fc', 'AF-H7-nano-V2');
   assert.ok(!v2.comingSoon, 'AF-H7 nano V2 is no longer Coming Soon');
   assert.equal(v2.order, product('fc', 'AF-H7-nano').order + 1, 'V2 card sits right after AF-H7 nano');
-  assert.equal(v2.firmware, undefined, 'no V2 firmware image published yet');
+  // 2026-12-21 이사님 "아두파일럿, 베타플라이트 펌웨어 만들어서 배포해" — fc boards/AF-H7_nano_v2 v0.1.0 (board ID 6208); V1 images (6200) never go here.
+  assert.deepEqual(v2.firmware.map((f) => f.file.split('/').pop()), [
+    'AF-H7_nano_v2-v0.1.0-Copter.apj', 'AF-H7_nano_v2-v0.1.0-Copter_with_bl.hex',
+    'AF-H7_nano_v2-v0.1.0-Plane.apj', 'AF-H7_nano_v2-v0.1.0-Plane_with_bl.hex',
+    'AF-H7_nano_v2-v0.1.0-Betaflight-2026.12.2.hex'], 'V2 firmware = the fc AF-H7_nano_v2 v0.1.0 images');
   assert.match(spec(v2, 'Validation Status'), /^Development and validation complete/);
   const pins = (name) => v2.pinTable.find((c) => c.name === name).pins.map((p) => `${p.pin}:${p.signal}`).join(' ');
   // board option A2 (fc/AF-H7-nano-V2 v2_changes.CONN_V2 = ESC P2): 1·2 VBAT · 3·4 GND — the card had the old option A order until 2026-11-17
@@ -313,7 +317,7 @@ test('AF-H7 nano V2: listed after AF-H7 nano (Coming Soon removed 2026-11-24), E
   assert.equal(pins('DJI O3'), '1:12V 2:GND 3:TX 4:RX 5:GND 6:SBUS', 'Betaflight digital VTX');
   assert.equal(pins('CAN'), '1:5V 2:CAN_H 3:CAN_L 4:GND', 'Pixhawk CAN');
   assert.equal(pins('SWD'), '1:3V3 2:GND 3:SWDIO 4:SWCLK', 'Betaflight SWD');
-  for (const f of [v2.image, ...v2.pinoutImages, ...v2.gallery.map((g) => g.src)]) {
+  for (const f of [v2.image, ...v2.pinoutImages, ...v2.gallery.map((g) => g.src), ...v2.firmware.map((x) => x.file)]) {
     assert.ok(existsSync(new URL(`../public${f}`, import.meta.url)), `${f} exists`);
   }
 });

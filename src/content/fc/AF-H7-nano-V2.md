@@ -30,7 +30,7 @@ specs:
   - { key: Mount Hole, value: "30.5 × 30.5 mm / Ø4 mm" }
   - { key: Core Chips, value: "MCU ST · IMU TDK · barometer Infineon · regulators MPS (USA) · LDOs and CAN TI · capacitors Samsung / Murata · resistors Yageo · 27 MHz crystal TXC — non-Chinese makers; the analog OSD chip (no non-Chinese part is made), the two 100 V input capacitors, the 12 V coil, the OR diodes, a few connectors, the LEDs, the boot button and the SD / USB-C sockets are the exceptions until the next board revision" }
   - { key: Validation Status, value: "Development and validation complete (2026-11-24) — schematic, placement and routing (2026-11-04) checked pin for pin" }
-  - { key: Firmware, value: "No V2 firmware release is available yet." }
+  - { key: Firmware, value: "ArduPilot 4.7.3 (Copter · Plane, board ID 6208) and Betaflight 2026.12.2" }
 description: |
   The AF-H7 nano V2 connects to the AE-8S 60A 4IN1 V2 with one 10-pin cable for power, four motor signals, current and telemetry. It retains the 30.5 mm mounting pattern and two motion sensors.
 
@@ -125,8 +125,54 @@ pinTable:
       - { pin: 2, signal: GND, function: "Ground" }
       - { pin: 3, signal: SWDIO, function: "SWD data" }
       - { pin: 4, signal: SWCLK, function: "SWD clock" }
+firmware:
+  - kind: "ArduPilot Copter 4.7.3 (.apj package)"
+    file: /firmware/fc/af-h7-nano-v2/AF-H7_nano_v2-v0.1.0-Copter.apj
+    version: "0.1.0"
+    date: "2026-12-21"
+    size: "1.4 MB"
+    sha256: "5eaec0396e4626e1ede56276f1e55d605ee0e509df2098d708ca1febec1d46cf"
+    notes: "First V2 release: ArduPilot Copter app on ArduPilot 4.7.3, board_id 6208. V1 AF-H7 nano images (board_id 6200) are not for V2. Copter and Plane share board_id 6208 - select by file name. Upload via the USB-C bootloader (Mission Planner) or the catalog Web Updater → Firmware Update."
+    method: ardupilot
+    webPath: /firmware/fc/af-h7-nano-v2/AF-H7_nano_v2-v0.1.0-Copter.apj
+  - kind: "ArduPilot Copter 4.7.3 - Bootloader + App (merged HEX / DFU / SWD)"
+    file: /firmware/fc/af-h7-nano-v2/AF-H7_nano_v2-v0.1.0-Copter_with_bl.hex
+    version: "0.1.0"
+    date: "2026-12-21"
+    size: "5.3 MB"
+    sha256: "ec2a34f88b13f7d6b599fc6dc1e3e12417c19a4da7b09dcc4f854e8e0a368a3b"
+    notes: "Copter bootloader + application combined image based at 0x08000000. For a new board or to switch from Betaflight: hold the BOOT button while plugging in USB, then the catalog Web Updater → DFU Recovery, or SWD/ST-Link. Copter and Plane share board_id 6208 - select by file name."
+    method: dfu
+    webPath: /firmware/fc/af-h7-nano-v2/AF-H7_nano_v2-v0.1.0-Copter_with_bl.hex
+  - kind: "ArduPilot Plane 4.7.3 (.apj package)"
+    file: /firmware/fc/af-h7-nano-v2/AF-H7_nano_v2-v0.1.0-Plane.apj
+    version: "0.1.0"
+    date: "2026-12-21"
+    size: "1.4 MB"
+    sha256: "d164396f9b41fac28723676499d58520ff7646578a09eda1b9cecc083ab70010"
+    notes: "First V2 release: ArduPilot Plane app on ArduPilot 4.7.3, board_id 6208. V1 AF-H7 nano images (board_id 6200) are not for V2. Copter and Plane share board_id 6208 - select by file name. Upload via the USB-C bootloader (Mission Planner) or the catalog Web Updater → Firmware Update."
+    method: ardupilot
+    webPath: /firmware/fc/af-h7-nano-v2/AF-H7_nano_v2-v0.1.0-Plane.apj
+  - kind: "ArduPilot Plane 4.7.3 - Bootloader + App (merged HEX / DFU / SWD)"
+    file: /firmware/fc/af-h7-nano-v2/AF-H7_nano_v2-v0.1.0-Plane_with_bl.hex
+    version: "0.1.0"
+    date: "2026-12-21"
+    size: "5.3 MB"
+    sha256: "16fd40a8c1d36be583d55797f2ed730f42c5dea8115ad1a200d1a16d11e89fd1"
+    notes: "Plane bootloader + application combined image based at 0x08000000. For a new board or to switch from Betaflight: hold the BOOT button while plugging in USB, then the catalog Web Updater → DFU Recovery, or SWD/ST-Link. Copter and Plane share board_id 6208 - select by file name."
+    method: dfu
+    webPath: /firmware/fc/af-h7-nano-v2/AF-H7_nano_v2-v0.1.0-Plane_with_bl.hex
+  - kind: "Betaflight (.hex for Betaflight App 2026.12 or newer)"
+    file: /firmware/fc/af-h7-nano-v2/AF-H7_nano_v2-v0.1.0-Betaflight-2026.12.2.hex
+    version: "0.1.0"
+    date: "2026-12-21"
+    size: "1.7 MB"
+    sha256: "307dd2e65c5413319533dfd46e4d54036974aca850acf5bae5f4936c39933a4c"
+    notes: "Betaflight 2026.12.2 (source f2dcc029b) with the AF-H7_nano_v2 target config (BOARD_NAME AF-H7_nano_v2 · manufacturer NOVX): 2× ICM-42688-P, DPS310, IST8310, AT7456E OSD, SD-card blackbox, CRSF receiver on UART6, ESC telemetry on UART7. The SPI line from the 5 V OSD chip has the MCU pull-up switched off. The board reports firmware version 2026.12.2 - the Betaflight version. Full image from 0x08000000 - hold the BOOT button while plugging in USB, then Betaflight App 2026.12 or newer → Firmware Flasher → Load Firmware [Local]."
 firmwareNotes: |
-  No firmware release yet — V2 images will be listed here. V2 keeps the AF-H7 nano serial mapping above, adds the ESC current (PC1) and telemetry (SERIAL7) inputs, and defaults to the Betaflight motor order (FRAME_TYPE 12).
+  ArduPilot 4.7.3 (Copter and Plane, board ID 6208) and Betaflight 2026.12.2 for AF-H7 nano V2, built on Windows from the novaX FC repository. V2 keeps the AF-H7 nano serial mapping above, adds the ESC current (PC1) and telemetry (SERIAL7) inputs, and defaults to the Betaflight motor order (FRAME_TYPE 12). V1 AF-H7 nano images (board ID 6200) are not for V2.
+  To flash a new board or change between ArduPilot and Betaflight, hold the BOOT button while plugging in USB (DFU), then load the ArduPilot merged HEX in the Web Updater → DFU Recovery, or the Betaflight .hex in Betaflight App 2026.12 or newer → Firmware Flasher → Load Firmware [Local]. Later ArduPilot updates go over the USB-C bootloader with the .apj.
+  These images match the V2 schematic pin map (ArduPilot 74 and Betaflight 66 pins, no mismatch) but have not yet run on a V2 board.
 gallery:
   - { src: /images/products/fc_AF-H7-nano-V2_iso.png, caption: "Isometric — 3D render, design stage" }
   - { src: /images/products/fc_AF-H7-nano-V2_front.png, caption: Front }
