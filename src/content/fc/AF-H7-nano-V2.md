@@ -25,7 +25,7 @@ specs:
   - { key: Ports, value: "GPS + compass · ELRS/RC · analog VTX · analog camera · DJI O3 · OpenIPC · CAN (JST-GH, Pixhawk order) · SWD pads" }
   - { key: CAN, value: "1 port · TI TCAN3413 3.3 V CAN FD transceiver — works on USB power" }
   - { key: USB Input, value: "USB-C (firmware & power) · 5.1 kΩ CC resistors, so C-to-C cables and chargers power it" }
-  - { key: Blackbox, value: "microSD card" }
+  - { key: Blackbox, value: "microSD card — ArduPilot reads FAT32 and exFAT cards; Betaflight reads FAT32 only (use 32 GB or smaller, or format a larger card as FAT32)" }
   - { key: Size, value: "38.5 × 38.5 mm" }
   - { key: Mount Hole, value: "30.5 × 30.5 mm / Ø4 mm" }
   - { key: Core Chips, value: "MCU ST · IMU TDK · barometer Infineon · regulators MPS (USA) · LDOs and CAN TI · capacitors Samsung / Murata · resistors Yageo · 27 MHz crystal TXC — non-Chinese makers; the analog OSD chip (no non-Chinese part is made), the two 100 V input capacitors, the 12 V coil, the OR diodes, a few connectors, the LEDs, the boot button and the SD / USB-C sockets are the exceptions until the next board revision" }
@@ -168,7 +168,7 @@ firmware:
     date: "2026-12-21"
     size: "1.7 MB"
     sha256: "307dd2e65c5413319533dfd46e4d54036974aca850acf5bae5f4936c39933a4c"
-    notes: "Betaflight 2026.12.2 (source f2dcc029b) with the AF-H7_nano_v2 target config (BOARD_NAME AF-H7_nano_v2 · manufacturer NOVX): 2× ICM-42688-P, DPS310, IST8310, AT7456E OSD, SD-card blackbox, CRSF receiver on UART6, ESC telemetry on UART7. The SPI line from the 5 V OSD chip has the MCU pull-up switched off. The board reports firmware version 2026.12.2 - the Betaflight version. Full image from 0x08000000 - hold the BOOT button while plugging in USB, then Betaflight App 2026.12 or newer → Firmware Flasher → Load Firmware [Local]."
+    notes: "Betaflight 2026.12.2 (source f2dcc029b) with the AF-H7_nano_v2 target config (BOARD_NAME AF-H7_nano_v2 · manufacturer NOVX): 2× ICM-42688-P, DPS310, IST8310, AT7456E OSD, SD-card blackbox (FAT16/FAT32 cards only: Betaflight cannot read exFAT, the factory format of every 64 GB and larger card - use a card of 32 GB or less, or format a larger one as FAT32), CRSF receiver on UART6, ESC telemetry on UART7. The SPI line from the 5 V OSD chip has the MCU pull-up switched off. The board reports firmware version 2026.12.2 - the Betaflight version. Full image from 0x08000000 - hold the BOOT button while plugging in USB, then Betaflight App 2026.12 or newer → Firmware Flasher → Load Firmware [Local]."
 firmwareNotes: |
   ArduPilot 4.7.3 (Copter and Plane, board ID 6208) and Betaflight 2026.12.2 for AF-H7 nano V2, built on Windows from the novaX FC repository. V2 keeps the AF-H7 nano serial mapping above, adds the ESC current (PC1) and telemetry (SERIAL7) inputs, and defaults to the Betaflight motor order (FRAME_TYPE 12). V1 AF-H7 nano images (board ID 6200) are not for V2.
   To flash a new board or change between ArduPilot and Betaflight, hold the BOOT button while plugging in USB (DFU), then load the ArduPilot merged HEX in the Web Updater → DFU Recovery, or the Betaflight .hex in Betaflight App 2026.12 or newer → Firmware Flasher → Load Firmware [Local]. Later ArduPilot updates go over the USB-C bootloader with the .apj.
