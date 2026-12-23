@@ -21,5 +21,10 @@
   "devDependencies": {
     "js-yaml": "4.3.2",
     "parse5": "8.1.1"
+  },
+  "overrides": {
+    "svgo": {
+      "css-select": "7.0.0"
+    }
   }
 }
