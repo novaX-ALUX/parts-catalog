@@ -212,7 +212,7 @@ test('APMU-12S 140A: coming soon, FC port and button pins from the schematic, IN
   assert.match(spec(p, 'ESC Direct-Solder Holes'), /All five outputs/, 'J107 has the holes too (2026-09-29)');
   assert.match(spec(p, 'PCB'), /2\.0 mm/, 'the board is 2.0 mm since 2026-09-28');
   const signals = (name) => p.pinTable.find((c) => c.name === name).pins.map((x) => x.signal);
-  // J301 / J309 / J901 pin order of the SKiDL truth (pmu/APMU-12S_140A hardware/kicad/apmu/apmu.net, 2026-09-29).
+  // J301 / J309 / J901 pin order of the SKiDL truth (pmu/APMS-14S_140A hardware/kicad/apmu/apmu.net, 2026-09-29).
   assert.deepEqual(signals('POWER 1'), ['5V', '5V', 'SCL', 'SDA', 'GND', 'GND']);
   assert.deepEqual(signals('POWER 2'), ['5V', '5V', 'NC', 'NC', 'GND', 'GND']);
   assert.deepEqual(signals('BUTTON'), ['LED+', 'LED1', 'LED2', 'LED3', 'LED4', 'BTN', 'GND']);
